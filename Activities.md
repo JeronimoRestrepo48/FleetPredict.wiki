@@ -2,10 +2,10 @@
 
 | Name | GitHub | Role (Sprint 1) |
 |------|--------|----------------|
-| Paola Vallejo | @paolavallejo | Product Owner / Lead Dev |
-| Jerónimo Restrepo| @JeronimoRestrepo48 | Developer |
-| Valentina Hidalgo | @Valehu1208 | Developer |
-| Juan Esteban Restrepo | @Juanes12321 | Developer |
+| Paola Vallejo | `@paolavallejo` | Product Owner / Lead Dev |
+| Jerónimo Restrepo| `@JeronimoRestrepo48` | Developer |
+| Valentina Hidalgo | `@Valehu1208` | Developer |
+| Juan Esteban Restrepo | `@Juanes12321` | Developer |
 | Samuel Granados | @usuario | Developer |
 
 # 2 Product Vision Board
