@@ -12,7 +12,7 @@
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
-| **Paola** | Completed Product Vision Board with 24 functional characteristics; Led prioritization of 28 requirements using MoSCoW | Professor feedback required adjustments to Vision Board structure | Create requirements specification document; Define acceptance criteria |
+| **Paola** | Checked Product Vision Board with 24 functional characteristics; Led prioritization of 28 requirements using MoSCoW | Professor feedback required adjustments to Vision Board structure | Create requirements specification document; Define acceptance criteria |
 | **Jerónimo** | Documented target groups and product features; Contributed to prioritization; Set up project repository; Created backlog | Needed to adjust Vision Board to follow Roman Pichler's template | Requirements specification (FR1–FR28); Start backend development |
 | **Valentina** | Defined user needs; Documented technology stack; Contributed to backlog; Helped set up wiki | None | Requirements specification; Document API and architecture in wiki |
 | **Juan Esteban** | Created needs analysis; Defined 28 functional requirements; Participated in prioritization; Contributed to wiki content | Scaling from 20 to 28 requirements required additional planning | Detail specification per requirement; Support backlog refinement |
