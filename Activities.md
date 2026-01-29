@@ -24,3 +24,9 @@ ID | Functionality / Characteristic | Priority |
 | FR8 | Configurable alert thresholds: users can configure when alerts are triggered (thresholds for metrics or due dates) | Should |
 | FR9 | Failure prediction engine: engine that produces recommendations (not automatic decisions) on possible failures; users decide actions | Must |
 | FR10 | Criticality levels for predictions: predictions are labeled with criticality (low, medium, high, critical) to support prioritization | Should |
+| FR11 | Maintenance scheduling support: system suggests maintenance dates/priorities; user confirms or changes. No automatic scheduling | Should |
+| FR12 | Analysis and reports: generate standard reports and analyses to support decision-making (maintenance summary, costs, vehicle status) | Should |
+| FR13 | Failure trend analysis: analysis of failure trends over time to identify patterns (by vehicle, component, period) | Should |
+| FR14 | Cost and savings reports: reports showing costs and estimated savings from preventive actions to justify decisions | Should |
+| FR15 | Performance comparison between vehicles: compare performance metrics between vehicles (availability, cost per km) to support decisions | Could |
+| FR16 | Data export for external analysis: export data (CSV/Excel) for use in external tools or analysis | Could |
