@@ -255,7 +255,4 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 **Juan Esteban:** Check the repo, star it, and tell us which feature you'd like to see next.
 
 **Samuel:** Thanks for watching—and here's to smarter fleet maintenance with FleetPredict Pro!
-[text](url)
-
-***
 </details>
