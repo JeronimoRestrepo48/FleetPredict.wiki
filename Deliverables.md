@@ -1,3 +1,7 @@
+<details>
+
+<summary>Deliverable 1 – FleetPredict Pro (Project Definition)</summary>
+
 # Deliverable 1 – FleetPredict Pro (Project Definition)
 
 ## 1 Introduction
@@ -254,4 +258,4 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 [text](url)
 
 ***
-````
+</details>
