@@ -4,8 +4,6 @@
 
 ## 1 Introduction
 
-The Introduction section provides an overview of the Requirements Specification and the scope of the system. Use information from the Product Vision Board.
-
 ### 1.1 Product perspective
 
 **FleetPredict Pro** is a predictive fleet maintenance web application where fleet managers, mechanics, administrators, and drivers can monitor vehicle status, plan and track maintenance, view maintenance history, and receive recommendations for potential failures. The system **supports** human decision-making with insights, predictions, and suggestions; it does **not** make automatic operational decisions.
