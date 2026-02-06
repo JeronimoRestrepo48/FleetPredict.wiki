@@ -31,7 +31,7 @@ The solution is built as a Django monolithic application (MVT architecture) with
 - **a) System interfaces:** HTML form submissions; server-rendered pages.
 - **b) User interfaces:** Web browser (Chrome, Firefox, Safari, Edge); Bootstrap 5 responsive design.
 - **c) Hardware interfaces:** None for MVP; future IoT sensors via API.
-- **d) Software interfaces:** PostgreSQL; Python 3.10+ only (no Node.js).
+- **d) Software interfaces:** SQLite; Python 3.10+ only.
 - **e) Communications interfaces:** HTTPS; form submissions.
 - **f) Memory:** Designed for typical fleet sizes (50–500 vehicles).
 - **g) Operations:** Deployable on cloud VMs or containers.
@@ -94,7 +94,7 @@ The solution is built as a Django monolithic application (MVT architecture) with
 |---|--------|------------|
 | 1 | Django – docs.djangoproject.com | MVT framework |
 | 2 | Bootstrap 5 – getbootstrap.com | UI framework |
-| 3 | PostgreSQL – postgresql.org | Database |
+| 3 | SQLite – sqlite.org | Database |
 | 4 | ISO/IEC/IEEE 29148 | Requirements-engineering guidance |
 | 5 | WCAG 2.1 – Contrast AA | Accessibility target |
 | 6 | PEP 8 Style Guide | Coding conventions |
