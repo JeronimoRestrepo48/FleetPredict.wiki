@@ -2,21 +2,20 @@
 
 <summary>Deliverable 1 – FleetPredict Pro (Project Definition)</summary>
 
-# Deliverable 1 – FleetPredict Pro (Project Definition)
-
 ## 1 Introduction
+
+The Introduction section provides an overview of the Requirements Specification and the scope of the system. Use information from the Product Vision Board.
 
 ### 1.1 Product perspective
 
 **FleetPredict Pro** is a predictive fleet maintenance web application where fleet managers, mechanics, administrators, and drivers can monitor vehicle status, plan and track maintenance, view maintenance history, and receive recommendations for potential failures. The system **supports** human decision-making with insights, predictions, and suggestions; it does **not** make automatic operational decisions.
 
-The solution is built with Django REST Framework (backend), React + Vite (frontend), and PostgreSQL. The architecture separates a REST API from a single-page application for flexibility and future integrations.
+The solution is built as a Django monolithic application (MVT architecture) with PostgreSQL. The architecture is monolithic: Django handles Models, Views, and Templates in a single application.
 
-**Deployment context (future)** Runs in any Python 3.10+ container (Docker or local venv) with Node.js for frontend build.
+**Deployment context (future)** Runs in any Python 3.10+ container (Docker or local venv).
 
 **Interfaces**
-- HTTP/REST API for data; responsive React UI with TailwindCSS for users.
-- JWT authentication for secure access.
+- HTML templates rendered server-side; Bootstrap 5 for UI; session-based authentication.
 
 **External services (future)**
 - Telemetry APIs for sensor data (temperature, vibration, pressure).
@@ -25,17 +24,17 @@ The solution is built with Django REST Framework (backend), React + Vite (fronte
 
 **Resource footprint**
 - < 512 MB RAM and < 200 MB disk for backend on a small cloud VM.
-- Frontend served as static assets or via CDN.
+- Single Django process; Bootstrap via CDN.
 
 **Data scope**
 - Vehicle data, maintenance records, user profiles, and non-sensitive operational metrics. Passwords hashed; no plain-text credentials.
 
 **System constraints**
-- **a) System interfaces:** REST API; JSON payloads.
-- **b) User interfaces:** Web browser (Chrome, Firefox, Safari, Edge); responsive design.
+- **a) System interfaces:** HTML form submissions; server-rendered pages.
+- **b) User interfaces:** Web browser (Chrome, Firefox, Safari, Edge); Bootstrap 5 responsive design.
 - **c) Hardware interfaces:** None for MVP; future IoT sensors via API.
-- **d) Software interfaces:** PostgreSQL; Python 3.10+; Node.js 18+ for frontend.
-- **e) Communications interfaces:** HTTPS; CORS configured for frontend origin.
+- **d) Software interfaces:** PostgreSQL; Python 3.10+ only (no Node.js).
+- **e) Communications interfaces:** HTTPS; form submissions.
 - **f) Memory:** Designed for typical fleet sizes (50–500 vehicles).
 - **g) Operations:** Deployable on cloud VMs or containers.
 - **h) Site adaptation:** English UI; configurable time zones.
@@ -86,7 +85,7 @@ The solution is built with Django REST Framework (backend), React + Vite (fronte
 - **g) Signal handshake protocols:** N/A for web application.
 - **h) Quality requirements:** Target < 2 s response time; no formal reliability SLA in MVP.
 - **i) Criticality of the application:** Operational support tool; not safety-critical.
-- **j) Safety and security considerations:** JWT authentication; CSRF protection; HTTPS; password hashing.
+- **j) Safety and security considerations:** Session-based authentication; CSRF protection; HTTPS; password hashing.
 - **k) Physical/mental considerations:** UI readable at English B1–B2 level; WCAG AA contrast.
 
 ---
@@ -95,16 +94,14 @@ The solution is built with Django REST Framework (backend), React + Vite (fronte
 
 | # | Source | Short note |
 |---|--------|------------|
-| 1 | Django REST Framework – www.django-rest-framework.org | Base for API and serializers |
-| 2 | React – react.dev | Frontend framework |
-| 3 | TailwindCSS – tailwindcss.com | UI styling |
-| 4 | PostgreSQL – postgresql.org | Database |
-| 5 | ISO/IEC/IEEE 29148 | Requirements-engineering guidance |
-| 6 | WCAG 2.1 – Contrast AA | Accessibility target |
-| 7 | djangorestframework-simplejwt | JWT authentication |
-| 8 | PEP 8 Style Guide | Coding conventions |
-| 9 | Django CSRF Protection | Built-in security |
-| 10 | GitHub Markdown / Wiki Syntax | Documentation format |
+| 1 | Django – docs.djangoproject.com | MVT framework |
+| 2 | Bootstrap 5 – getbootstrap.com | UI framework |
+| 3 | PostgreSQL – postgresql.org | Database |
+| 4 | ISO/IEC/IEEE 29148 | Requirements-engineering guidance |
+| 5 | WCAG 2.1 – Contrast AA | Accessibility target |
+| 6 | PEP 8 Style Guide | Coding conventions |
+| 7 | Django CSRF Protection | Built-in security |
+| 8 | GitHub Markdown / Wiki Syntax | Documentation format |
 
 ---
 
@@ -172,15 +169,17 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 | ID | Constraint |
 |----|------------|
-| DC-01 | Code shall follow PEP 8 and use consistent naming conventions (snake_case for Python, camelCase for JavaScript). |
-| DC-02 | CSRF middleware shall stay enabled site-wide for Django; CORS configured for frontend origin. |
+| DC-01 | Code shall follow PEP 8 and use consistent naming conventions (snake_case for Python). |
+| DC-02 | CSRF middleware shall stay enabled site-wide for Django. |
 | DC-03 | Only open-source packages may be added without prior approval. |
-| DC-04 | Deployment shall run on Python 3.10+ and Node.js 18+ compatible environments. |
+| DC-04 | Deployment shall run on Python 3.10+ compatible environments. |
 | DC-05 | The UI shall be readable at English B1–B2 level and follow WCAG AA contrast guidelines. |
 
 ---
 
 ## 4 Video
+
+---
 
 ### FleetPredict Pro – Video Script (5–7 min)
 
@@ -194,11 +193,11 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 **0:15–1:00 – Problem / Opportunity / Need**
 
-**Juan Esteban:** Transportation companies lose millions each year due to unexpected breakdowns and reactive maintenance. They lack visibility into the real condition of their vehicles.
+**Jerónimo:** Transportation companies lose millions each year due to unexpected breakdowns and reactive maintenance. They lack visibility into the real condition of their vehicles.
 
 **Valentina:** Fleet managers need a single place to see fleet status, plan maintenance, and receive alerts—but they want to keep control of the decisions.
 
-**Samuel:** Our opportunity: provide insights, predictions, and recommendations so managers and mechanics make informed decisions—not automatic ones.
+**Juan Esteban:** Our opportunity: provide insights, predictions, and recommendations so managers and mechanics make informed decisions—not automatic ones.
 
 ---
 
@@ -222,7 +221,7 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 **Valentina:** It provides a monitoring dashboard, vehicle registry, maintenance management, and maintenance history per vehicle. The system suggests and recommends—users decide.
 
-**Juan Esteban:** Unlike purely reactive tools, FleetPredict Pro focuses on predictive insights while keeping human control. No automatic scheduling or routing.
+**Samuel:** Unlike purely reactive tools, FleetPredict Pro focuses on predictive insights while keeping human control. No automatic scheduling or routing.
 
 ---
 
