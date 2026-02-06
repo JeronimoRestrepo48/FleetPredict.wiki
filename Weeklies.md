@@ -18,7 +18,7 @@
 | **Juan Esteban** | Created needs analysis; Defined 28 functional requirements; Participated in prioritization; Contributed to wiki content | Scaling from 20 to 28 requirements required additional planning | Detail specification per requirement; Support backlog refinement |
 | **Samuel** | Translated documentation to English; Organized Sprint 0 deliverables; Created project wiki; Populated backlog | None | Keep wiki updated; Support requirements specification; Prepare development environment |
 
-## Weekly 3 - 5 Feb
+# Weekly 3 - 5 Feb
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
