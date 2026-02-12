@@ -8,7 +8,7 @@
 
 **FleetPredict Pro** is a predictive fleet maintenance web application where fleet managers, mechanics, administrators, and drivers can monitor vehicle status, plan and track maintenance, view maintenance history, and receive recommendations for potential failures. The system **supports** human decision-making with insights, predictions, and suggestions; it does **not** make automatic operational decisions.
 
-The solution is built as a Django monolithic application (MVT architecture) with PostgreSQL. The architecture is monolithic: Django handles Models, Views, and Templates in a single application.
+The solution is built as a Django monolithic application (MVT architecture) with SQLite. The architecture is monolithic: Django handles Models, Views, and Templates in a single application.
 
 **Deployment context (future)** Runs in any Python 3.10+ container (Docker or local venv).
 
