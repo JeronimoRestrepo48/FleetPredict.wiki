@@ -177,6 +177,8 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 ## 4 Video
 
+[Video Entregable 1](https://youtu.be/Ubso7utsSQw)
+
 ---
 
 ### FleetPredict Pro – Video Script (5–7 min)
