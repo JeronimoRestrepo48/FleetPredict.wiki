@@ -38,7 +38,7 @@
 | **Juan Esteban** | Implemented maintenance seed command (seed_maintenance_tasks with --clear); Verified report PDF context and vehicle/flota views; Contributed to tests for maintenance models and views | None | Validate report generation in different environments |
 | **Samuel** | Documented routes and credentials in README; Updated project structure and Sprint 2 requirements table; Security and LaTeX/email sections in README | None | Keep Weeklies and wiki in sync; Final README review; Handoff notes |
 
-## Weekly 5 - Feb 19
+# Weekly 5 - Feb 19
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
