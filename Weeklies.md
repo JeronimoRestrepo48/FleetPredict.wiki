@@ -37,3 +37,13 @@
 | **Valentina** | Implemented dashboard alerts and predictions templates; Contributed to base nav (Alertas, Predicción de fallas, Reportes); Styled badges and tables for alerts/predictions views | Template consistency with existing design system | UI polish; Accessibility check on new views; User testing support |
 | **Juan Esteban** | Implemented maintenance seed command (seed_maintenance_tasks with --clear); Verified report PDF context and vehicle/flota views; Contributed to tests for maintenance models and views | None | Validate report generation in different environments |
 | **Samuel** | Documented routes and credentials in README; Updated project structure and Sprint 2 requirements table; Security and LaTeX/email sections in README | None | Keep Weeklies and wiki in sync; Final README review; Handoff notes |
+
+## Weekly 5 - Feb 19
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Paola** | Led Sprint 1 demo; Facilitated retrospective; Prioritized backlog for Sprint 2 | None | Define Sprint 2 scope and acceptance criteria; Coordinate assignment of new requirements |
+| **Jerónimo** | Supported demo and refinements; Bug fixes from Sprint 1; Documentation updates | None | Start Sprint 2 development; Implement next prioritized requirements; Optional: rate limit on report downloads |
+| **Valentina** | UI polish and accessibility check on alerts/predictions/reports views; User testing support for demo | None | New Sprint 2 UI components; Consistency and accessibility in new features |
+| **Juan Esteban** | Integration tests; Validated report generation in different environments; Demo support | None | Sprint 2 backend tasks; Integration tests for new modules |
+| **Samuel** | Kept Weeklies and wiki in sync; Final README review; Handoff notes and documentation | None | Update wiki with Sprint 2 scope; Support Sprint 2 setup; Optional: WeasyPrint fallback documentation |
