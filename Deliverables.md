@@ -260,8 +260,6 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 <summary>Deliverable 2: Solution Design + Functionality Preview</summary>
 # 1. Architecture & Data
 
-*(Contenido para la entrada del GitHub Wiki – Deliverable 2)*
-
 ## 1.1 Deployment Diagram
 
 Diagrama UML de despliegue: integración de software, hardware y redes. Cada nodo indica tecnologías con nombre y versión.
@@ -279,7 +277,7 @@ Diagrama UML de despliegue: integración de software, hardware y redes. Cada nod
 | ML / predicción | scikit-learn, joblib | 1.3+ |
 | Plantillas PDF | LaTeX (pdflatex), Jinja2 | — / 3.1+ |
 
-**Diagrama de despliegue (código Mermaid):**
+**Diagrama de despliegue:**
 
 ```mermaid
 flowchart TB
@@ -318,7 +316,7 @@ flowchart TB
 
 Diagrama de componentes: módulos de software y sus dependencias, con descripción por módulo.
 
-**Diagrama de componentes (código Mermaid):**
+**Diagrama de componentes:**
 
 ```mermaid
 flowchart LR
