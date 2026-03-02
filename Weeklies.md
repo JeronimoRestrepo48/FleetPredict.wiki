@@ -48,7 +48,7 @@
 | **Juan Esteban** | Integration tests; Validated report generation in different environments; Demo support | None | Sprint 2 backend tasks; Integration tests for new modules |
 | **Samuel** | Kept Weeklies and wiki in sync; Final README review; Handoff notes and documentation | None | Update wiki with Sprint 2 scope; Support Sprint 2 setup; Optional: WeasyPrint fallback documentation |
 
-## Weekly 6 - Feb 26
+# Weekly 6 - Feb 26
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -58,7 +58,7 @@
 | **Juan Esteban** | Integration tests and report generation validation; Backend support for Sprint 2 features | None | Tests for new Sprint 2 flows; Support video evidence (demo steps); Environment checks |
 | **Samuel** | README and wiki updates; Sprint 2 requirements table and documentation structure | None | Consolidate Sprint 2 docs for Wiki; Support retrospective; Handoff and checklist (03-Repository) |
 
-## Weekly 7 - March 5
+# Weekly 7 - March 5
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
