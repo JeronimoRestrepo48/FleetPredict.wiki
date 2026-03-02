@@ -319,37 +319,7 @@ Component diagram: software modules and their dependencies, with a description p
 
 **Component diagram:**
 
-```mermaid
-flowchart LR
-    subgraph fleetpredict [fleetpredict]
-        direction TB
-        Config["settings, urls\nASGI/WSGI"]
-        Context["context_processors\n(unread alerts count)"]
-        Config --> Context
-    end
-
-    subgraph apps [Django apps]
-        Users["apps.users\nAuth, profiles, roles\n(User, UserProfile)"]
-        Vehicles["apps.vehicles\nVehicles, telemetry,\nalerts, ML, notifications"]
-        Maintenance["apps.maintenance\nTasks, templates,\nwork orders, docs"]
-        Dashboard["apps.dashboard\nDashboards by role,\nalerts, predictions,\nrules, audit log"]
-        Reports["apps.reports\nPDF LaTeX+Jinja2,\ntrends, costs"]
-    end
-
-    Users --> Vehicles
-    Users --> Maintenance
-    Users --> Dashboard
-    Users --> Reports
-    Vehicles --> Maintenance
-    Vehicles --> Dashboard
-    Maintenance --> Dashboard
-    Maintenance --> Reports
-    fleetpredict --> Users
-    fleetpredict --> Vehicles
-    fleetpredict --> Maintenance
-    fleetpredict --> Dashboard
-    fleetpredict --> Reports
-```
+[![](https://mermaid.ink/img/pako:eNqNVF1v0zAU_SuWn0B4pe3SNs0DEqwCgTZpGuNDNBNyYyfxltrRtcM2qv13rpNmTVKQyEObe889557rj-xoYoSkEU0Lc5_kHBw5v4o1wcdWmwx4mZO0kNKVIIVKHFl3o5um0j9CgUycMppcvztkz4xOVbaOqZXOKZ1ZRioobBzrt58_fHz9DX9ietOrd_LBISFp3n6WYBJprQFPelFpkFwQXkhwliSm0u7lUAAbkpOTN61Wg0ktYj2Yi5elJevVLdeZqYOOzhcrwaINnx5VPvCeK5czgo5SVUgcBQz-eVu-mtWcywbsm_oqc5Vgaav3ax8jtYUYcbKQW-ngkWG6GZCRi3NGtHEqVQn3i2t7uhdc4Yia60S20ttDCmWuub2rpbdlwR12wdy9gTtiQOBIjAiT9CVX3OYbw0G0gqJNIPUZtGTzWE_f9bo_E96lT0NVj8UroRwpTNZrcyVLg6S2CTQhsi5X78k5v5bfX31S-pZPvZID3D2USox1B7edHa03q97zdjmH-c5KDaHnoYbA3mOTboX_rtZDB4Kd4v-Be117N8-jtbt_YP3Zj-Aj00cVA2dH-N4aZTQDJWiU8sJKRrcS8NRhTHeeGFOX40GOaYSvgsNdTGP9hKSS6x_GbGnkoEIamCrLn0WqUuABXSmOV_NQgnss4czfchqFtQKNdvSBRrPlaBHMxsE0nM4ni9l4xugjjZbhaBpOZqeL02AWBMEkfGL0d91yPArn88V4PjmdhmG4WAaM4lzOwEXz9as_gk9_ALb2qes?type=png)](https://mermaid.live/edit#pako:eNqNVF1v0zAU_SuWn0B4pe3SNs0DEqwCgTZpGuNDNBNyYyfxltrRtcM2qv13rpNmTVKQyEObe889557rj-xoYoSkEU0Lc5_kHBw5v4o1wcdWmwx4mZO0kNKVIIVKHFl3o5um0j9CgUycMppcvztkz4xOVbaOqZXOKZ1ZRioobBzrt58_fHz9DX9ietOrd_LBISFp3n6WYBJprQFPelFpkFwQXkhwliSm0u7lUAAbkpOTN61Wg0ktYj2Yi5elJevVLdeZqYOOzhcrwaINnx5VPvCeK5czgo5SVUgcBQz-eVu-mtWcywbsm_oqc5Vgaav3ax8jtYUYcbKQW-ngkWG6GZCRi3NGtHEqVQn3i2t7uhdc4Yia60S20ttDCmWuub2rpbdlwR12wdy9gTtiQOBIjAiT9CVX3OYbw0G0gqJNIPUZtGTzWE_f9bo_E96lT0NVj8UroRwpTNZrcyVLg6S2CTQhsi5X78k5v5bfX31S-pZPvZID3D2USox1B7edHa03q97zdjmH-c5KDaHnoYbA3mOTboX_rtZDB4Kd4v-Be117N8-jtbt_YP3Zj-Aj00cVA2dH-N4aZTQDJWiU8sJKRrcS8NRhTHeeGFOX40GOaYSvgsNdTGP9hKSS6x_GbGnkoEIamCrLn0WqUuABXSmOV_NQgnss4czfchqFtQKNdvSBRrPlaBHMxsE0nM4ni9l4xugjjZbhaBpOZqeL02AWBMEkfGL0d91yPArn88V4PjmdhmG4WAaM4lzOwEXz9as_gk9_ALb2qes)
 
 **Module summary:**
 
