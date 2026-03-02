@@ -255,3 +255,294 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 **Samuel:** Thanks for watching—and here's to smarter fleet maintenance with FleetPredict Pro!
 </details>
+
+<details>
+<summary>Deliverable 2: Solution Design + Functionality Preview</summary>
+# 1. Architecture & Data
+
+*(Contenido para la entrada del GitHub Wiki – Deliverable 2)*
+
+## 1.1 Deployment Diagram
+
+Diagrama UML de despliegue: integración de software, hardware y redes. Cada nodo indica tecnologías con nombre y versión.
+
+**Tecnologías del proyecto FleetPredict Pro:**
+
+| Nodo / elemento | Tecnología | Versión |
+|----------------|------------|---------|
+| Servidor de aplicación | Python | 3.10+ |
+| Framework web | Django | 5.x |
+| Servidor ASGI | Daphne | 4.x |
+| Base de datos | SQLite (desarrollo) / PostgreSQL (producción) | 3.x / 15.x |
+| Canal de mensajería (WebSockets) | Redis (producción) / In-Memory (desarrollo) | 6.x / — |
+| Cliente HTTP | Navegador (Chrome, Firefox, Safari, Edge) | — |
+| ML / predicción | scikit-learn, joblib | 1.3+ |
+| Plantillas PDF | LaTeX (pdflatex), Jinja2 | — / 3.1+ |
+
+**Diagrama de despliegue (código Mermaid):**
+
+```mermaid
+flowchart TB
+    subgraph client [Cliente]
+        Browser["Navegador\n(Chrome, Firefox, Safari, Edge)"]
+    end
+
+    subgraph server [Servidor de aplicación]
+        Python["Python 3.10+"]
+        Django["Django 5.x"]
+        Daphne["Daphne 4.x\n(ASGI)"]
+        Python --> Django
+        Django --> Daphne
+    end
+
+    subgraph data [Persistencia y colas]
+        DB[( "SQLite 3 / PostgreSQL 15\n(db.sqlite3)" )]
+        Redis["Redis 6.x\n(Channel layers)\nIn-Memory en dev"]
+    end
+
+    subgraph ml [ML y reportes]
+        Sklearn["scikit-learn 1.3+\njoblib 1.3+"]
+        LaTeX["LaTeX pdflatex\nJinja2 3.1+"]
+    end
+
+    Browser -->|"HTTPS / WebSocket"| Daphne
+    Daphne --> DB
+    Daphne --> Redis
+    Daphne --> Sklearn
+    Daphne --> LaTeX
+```
+
+---
+
+## 1.2 Component Diagram
+
+Diagrama de componentes: módulos de software y sus dependencias, con descripción por módulo.
+
+**Diagrama de componentes (código Mermaid):**
+
+```mermaid
+flowchart LR
+    subgraph fleetpredict [fleetpredict]
+        direction TB
+        Config["settings, urls\nASGI/WSGI"]
+        Context["context_processors\n(alertas no leídas)"]
+        Config --> Context
+    end
+
+    subgraph apps [Apps Django]
+        Users["apps.users\nAuth, perfiles, roles\n(User, UserProfile)"]
+        Vehicles["apps.vehicles\nVehículos, telemetría,\nalertas, ML, notificaciones"]
+        Maintenance["apps.maintenance\nTareas, plantillas,\nórdenes de trabajo, docs"]
+        Dashboard["apps.dashboard\nDashboards por rol,\nalertas, predicciones,\nreglas, audit log"]
+        Reports["apps.reports\nPDF LaTeX+Jinja2,\ntendencias, costos"]
+    end
+
+    Users --> Vehicles
+    Users --> Maintenance
+    Users --> Dashboard
+    Users --> Reports
+    Vehicles --> Maintenance
+    Vehicles --> Dashboard
+    Maintenance --> Dashboard
+    Maintenance --> Reports
+    fleetpredict --> Users
+    fleetpredict --> Vehicles
+    fleetpredict --> Maintenance
+    fleetpredict --> Dashboard
+    fleetpredict --> Reports
+```
+
+**Resumen de módulos:**
+
+| Módulo | Descripción | Dependencias |
+|--------|-------------|--------------|
+| **apps.users** | Autenticación, perfiles, roles (Administrator, Fleet Manager, Mechanic, Driver). Modelo User y UserProfile. | Django auth, sessions |
+| **apps.vehicles** | Registro de vehículos, tipos, telemetría, alertas, predicción de fallos (ML), notificaciones por email. | users, dashboard, scikit-learn, joblib |
+| **apps.maintenance** | Tareas de mantenimiento, plantillas, órdenes de trabajo, historial, documentos adjuntos. | users, vehicles |
+| **apps.dashboard** | Dashboards por rol, alertas, predicciones, reglas de alerta, audit log. | users, vehicles, maintenance |
+| **apps.reports** | Reportes PDF (LaTeX + Jinja2), tendencias, costos, comparativas. | users, vehicles, maintenance |
+| **fleetpredict** | Configuración Django (settings, urls, ASGI/WSGI), context processors (contador de alertas no leídas). | Todas las apps |
+
+---
+
+## 1.3 Data Model (RDS)
+
+Modelo relacional (RDS) en notación estándar. Entidades y relaciones según los modelos Django del proyecto.
+
+**Diagrama entidad-relación (código Mermaid):**
+
+```mermaid
+erDiagram
+    User ||--o| UserProfile : "1:1 profile"
+    User ||--o{ Vehicle : "created_by"
+    User ||--o{ Vehicle : "assigned_driver"
+    User ||--o{ MaintenanceTask : "assignee"
+    User ||--o{ MaintenanceTask : "created_by"
+    User ||--o{ AuditLog : "user"
+    User ||--o{ MaintenanceDocument : "uploaded_by"
+    User ||--o{ MaintenanceComment : "user"
+    User ||--o{ WorkOrder : "assignee"
+
+    VehicleType ||--o{ Vehicle : "vehicle_type"
+    Vehicle ||--o{ VehicleTelemetry : "telemetry"
+    Vehicle ||--o{ VehicleAlert : "alerts"
+    Vehicle ||--o{ MaintenanceTask : "maintenance_tasks"
+    Vehicle ||--o{ ComplianceRequirement : "compliance"
+
+    MaintenanceTask ||--o{ MaintenanceDocument : "documents"
+    MaintenanceTask ||--o{ MaintenanceComment : "comments"
+    MaintenanceTask ||--o| WorkOrder : "1:1 work_order"
+
+    User {
+        int id PK
+        string email UK
+        string password_hash
+        string first_name
+        string last_name
+        string role
+        bool is_active
+        datetime date_joined
+    }
+
+    UserProfile {
+        int id PK
+        int user_id FK UK
+        string phone
+        json preferences
+        json notification_settings
+    }
+
+    VehicleType {
+        int id PK
+        string name UK
+        text description
+        int maintenance_interval_days
+        int maintenance_interval_km
+    }
+
+    Vehicle {
+        int id PK
+        string license_plate UK
+        string vin UK
+        string make
+        string model
+        int year
+        int vehicle_type_id FK
+        string status
+        int current_mileage
+        int assigned_driver_id FK
+        int created_by_id FK
+        bool is_deleted
+    }
+
+    VehicleTelemetry {
+        int id PK
+        int vehicle_id FK
+        datetime timestamp
+        decimal engine_temp
+        decimal fuel_level
+        json payload
+    }
+
+    VehicleAlert {
+        int id PK
+        int vehicle_id FK
+        string alert_type
+        string severity
+        text message
+        decimal confidence
+        string timeframe_text
+        datetime created_at
+        datetime read_at
+        string suggestion_status
+    }
+
+    MaintenanceTask {
+        int id PK
+        int vehicle_id FK
+        int assignee_id FK
+        int created_by_id FK
+        string title
+        string maintenance_type
+        date scheduled_date
+        string status
+        string priority
+        date completion_date
+        decimal estimated_cost
+        decimal actual_cost
+    }
+
+    MaintenanceTemplate {
+        int id PK
+        string name
+        string maintenance_type
+        int estimated_duration
+        json steps
+    }
+
+    MaintenanceDocument {
+        int id PK
+        int task_id FK
+        string file
+        string filename
+        int file_size
+        int uploaded_by_id FK
+    }
+
+    MaintenanceComment {
+        int id PK
+        int task_id FK
+        int user_id FK
+        text content
+        datetime created_at
+    }
+
+    WorkOrder {
+        int id PK
+        int task_id FK UK
+        int assignee_id FK
+        string status
+        date due_date
+    }
+
+    ComplianceRequirement {
+        int id PK
+        int vehicle_id FK
+        string requirement_type
+        string name
+        date expiration_date
+    }
+
+    AlertRule {
+        int id PK
+        string name UK
+        int value_int
+        bool enabled
+    }
+
+    AuditLog {
+        int id PK
+        int user_id FK
+        string action
+        string model_name
+        string object_id
+        string message
+        datetime created_at
+    }
+
+    Playbook {
+        int id PK
+        string alert_type UK
+        string name
+        json steps
+    }
+
+    Runbook {
+        int id PK
+        string alert_type
+        string action_type
+        json params
+    }
+```
+
+</details>
