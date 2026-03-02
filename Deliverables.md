@@ -263,30 +263,30 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 ### 1.1 Deployment Diagram
 
-Diagrama UML de despliegue: integración de software, hardware y redes. Cada nodo indica tecnologías con nombre y versión.
+UML deployment diagram: integration of software, hardware, and networks. Each node shows technologies with name and version.
 
-**Tecnologías del proyecto FleetPredict Pro:**
+**FleetPredict Pro project technologies:**
 
-| Nodo / elemento | Tecnología | Versión |
+| Node / element | Technology | Version |
 |----------------|------------|---------|
-| Servidor de aplicación | Python | 3.10+ |
-| Framework web | Django | 5.x |
-| Servidor ASGI | Daphne | 4.x |
-| Base de datos | SQLite (desarrollo) / PostgreSQL (producción) | 3.x / 15.x |
-| Canal de mensajería (WebSockets) | Redis (producción) / In-Memory (desarrollo) | 6.x / — |
-| Cliente HTTP | Navegador (Chrome, Firefox, Safari, Edge) | — |
-| ML / predicción | scikit-learn, joblib | 1.3+ |
-| Plantillas PDF | LaTeX (pdflatex), Jinja2 | — / 3.1+ |
+| Application server | Python | 3.10+ |
+| Web framework | Django | 5.x |
+| ASGI server | Daphne | 4.x |
+| Database | SQLite (dev) / PostgreSQL (prod) | 3.x / 15.x |
+| Messaging (WebSockets) | Redis (prod) / In-Memory (dev) | 6.x / — |
+| HTTP client | Browser (Chrome, Firefox, Safari, Edge) | — |
+| ML / prediction | scikit-learn, joblib | 1.3+ |
+| PDF templates | LaTeX (pdflatex), Jinja2 | — / 3.1+ |
 
-**Diagrama de despliegue:**
+**Deployment diagram:**
 
 ```mermaid
 flowchart TB
-    subgraph client [Cliente]
-        Browser["Navegador\n(Chrome, Firefox, Safari, Edge)"]
+    subgraph client [Client]
+        Browser["Browser\n(Chrome, Firefox, Safari, Edge)"]
     end
 
-    subgraph server [Servidor de aplicación]
+    subgraph server [Application server]
         Python["Python 3.10+"]
         Django["Django 5.x"]
         Daphne["Daphne 4.x\n(ASGI)"]
@@ -294,12 +294,12 @@ flowchart TB
         Django --> Daphne
     end
 
-    subgraph data [Persistencia y colas]
+    subgraph data [Persistence and queues]
         DB[( "SQLite 3 / PostgreSQL 15\n(db.sqlite3)" )]
-        Redis["Redis 6.x\n(Channel layers)\nIn-Memory en dev"]
+        Redis["Redis 6.x\n(Channel layers)\nIn-Memory in dev"]
     end
 
-    subgraph ml [ML y reportes]
+    subgraph ml [ML and reports]
         Sklearn["scikit-learn 1.3+\njoblib 1.3+"]
         LaTeX["LaTeX pdflatex\nJinja2 3.1+"]
     end
@@ -315,25 +315,25 @@ flowchart TB
 
 ### 1.2 Component Diagram
 
-Diagrama de componentes: módulos de software y sus dependencias, con descripción por módulo.
+Component diagram: software modules and their dependencies, with a description per module.
 
-**Diagrama de componentes:**
+**Component diagram:**
 
 ```mermaid
 flowchart LR
     subgraph fleetpredict [fleetpredict]
         direction TB
         Config["settings, urls\nASGI/WSGI"]
-        Context["context_processors\n(alertas no leídas)"]
+        Context["context_processors\n(unread alerts count)"]
         Config --> Context
     end
 
-    subgraph apps [Apps Django]
-        Users["apps.users\nAuth, perfiles, roles\n(User, UserProfile)"]
-        Vehicles["apps.vehicles\nVehículos, telemetría,\nalertas, ML, notificaciones"]
-        Maintenance["apps.maintenance\nTareas, plantillas,\nórdenes de trabajo, docs"]
-        Dashboard["apps.dashboard\nDashboards por rol,\nalertas, predicciones,\nreglas, audit log"]
-        Reports["apps.reports\nPDF LaTeX+Jinja2,\ntendencias, costos"]
+    subgraph apps [Django apps]
+        Users["apps.users\nAuth, profiles, roles\n(User, UserProfile)"]
+        Vehicles["apps.vehicles\nVehicles, telemetry,\nalerts, ML, notifications"]
+        Maintenance["apps.maintenance\nTasks, templates,\nwork orders, docs"]
+        Dashboard["apps.dashboard\nDashboards by role,\nalerts, predictions,\nrules, audit log"]
+        Reports["apps.reports\nPDF LaTeX+Jinja2,\ntrends, costs"]
     end
 
     Users --> Vehicles
@@ -351,24 +351,24 @@ flowchart LR
     fleetpredict --> Reports
 ```
 
-**Resumen de módulos:**
+**Module summary:**
 
-| Módulo | Descripción | Dependencias |
+| Module | Description | Dependencies |
 |--------|-------------|--------------|
-| **apps.users** | Autenticación, perfiles, roles (Administrator, Fleet Manager, Mechanic, Driver). Modelo User y UserProfile. | Django auth, sessions |
-| **apps.vehicles** | Registro de vehículos, tipos, telemetría, alertas, predicción de fallos (ML), notificaciones por email. | users, dashboard, scikit-learn, joblib |
-| **apps.maintenance** | Tareas de mantenimiento, plantillas, órdenes de trabajo, historial, documentos adjuntos. | users, vehicles |
-| **apps.dashboard** | Dashboards por rol, alertas, predicciones, reglas de alerta, audit log. | users, vehicles, maintenance |
-| **apps.reports** | Reportes PDF (LaTeX + Jinja2), tendencias, costos, comparativas. | users, vehicles, maintenance |
-| **fleetpredict** | Configuración Django (settings, urls, ASGI/WSGI), context processors (contador de alertas no leídas). | Todas las apps |
+| **apps.users** | Authentication, profiles, roles (Administrator, Fleet Manager, Mechanic, Driver). User and UserProfile models. | Django auth, sessions |
+| **apps.vehicles** | Vehicle registry, types, telemetry, alerts, failure prediction (ML), email notifications. | users, dashboard, scikit-learn, joblib |
+| **apps.maintenance** | Maintenance tasks, templates, work orders, history, document attachments. | users, vehicles |
+| **apps.dashboard** | Dashboards by role, alerts, predictions, alert rules, audit log. | users, vehicles, maintenance |
+| **apps.reports** | PDF reports (LaTeX + Jinja2), trends, costs, comparisons. | users, vehicles, maintenance |
+| **fleetpredict** | Django config (settings, urls, ASGI/WSGI), context processors (unread alerts count). | All apps |
 
 ---
 
 ### 1.3 Data Model (RDS)
 
-Modelo relacional (RDS) en notación estándar. Entidades y relaciones según los modelos Django del proyecto.
+Relational model (RDS) in standard notation. Entities and relationships per the project’s Django models.
 
-**Diagrama entidad-relación:**
+**Entity-relationship diagram:**
 
 ```mermaid
 erDiagram
@@ -543,6 +543,5 @@ erDiagram
         json params
     }
 ```
-
 
 </details>
