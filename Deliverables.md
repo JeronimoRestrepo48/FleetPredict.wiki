@@ -368,7 +368,7 @@ flowchart LR
 
 Modelo relacional (RDS) en notación estándar. Entidades y relaciones según los modelos Django del proyecto.
 
-**Diagrama entidad-relación# :**
+**Diagrama entidad-relación:**
 
 ```mermaid
 erDiagram
