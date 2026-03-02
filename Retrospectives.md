@@ -32,8 +32,6 @@
 
 # Retrospective — Deliverable 2 (D2)
 
-**Sprint 2 – Solution design + Functionality preview**
-
 ## Continue (good practices)
 
 - **Documentation as code:** Using Mermaid for diagrams (Architecture & Data, Mockups) and HTML for wireframes allows versioning, PR review, and rendering on GitHub without depending on external tools.
