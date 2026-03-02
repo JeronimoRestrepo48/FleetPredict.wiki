@@ -267,20 +267,21 @@ UML deployment diagram: integration of software, hardware, and networks. Each no
 
 **FleetPredict Pro project technologies:**
 
-| Node / element | Technology | Version |
-|----------------|------------|---------|
-| Application server | Python | 3.10+ |
+| Node / element | Technology | Version / Notes |
+|----------------|------------|-----------------|
+| Load Balancer | Provider LB (ALB, Cloud Load Balancing, etc.) | HTTPS 443, WSS 443, SSL termination |
+| Compute | VM or Container (EC2, Cloud Run, App Service, Render) | Python 3.10+, Daphne 4.x |
 | Web framework | Django | 5.x |
-| ASGI server | Daphne | 4.x |
-| Database | SQLite (dev) / PostgreSQL (prod) | 3.x / 15.x |
-| Messaging (WebSockets) | Redis (prod) / In-Memory (dev) | 6.x / — |
-| HTTP client | Browser (Chrome, Firefox, Safari, Edge) | — |
+| WebSockets | Django Channels | 4.x |
+| Managed Database | PostgreSQL (RDS, Cloud SQL, Azure DB) | 15.x |
+| Managed Redis | ElastiCache, Memorystore, Azure Cache | 6.x |
+| Object Storage | S3, Cloud Storage, Blob | media, static, ML models |
 | ML / prediction | scikit-learn, joblib | 1.3+ |
-| PDF templates | LaTeX (pdflatex), Jinja2 | — / 3.1+ |
+| PDF templates | LaTeX (pdflatex), Jinja2 | 3.1+ |
 
 **Deployment diagram:**
 
-[![](https://mermaid.ink/img/pako:eNqFVd9z2jgQ_lc0erqbgGNjAzkeOpNfvetNaNOYu3SK-yDsBSvYkiuLkjTJ_96VBASMZ6oXr3ZXu99-u5KfaSozoCM6L-Q6zZnSZHKRCIKrXs0WilU5SQsOQpPppftOOKhvzsWsCyXXNahpQu9htt0libjMlSyBvJD3XMFcPqIUszlTHIXrbAEJ3Qvyn4twLTIrHtlIt_tuF9taQGSJaAAVoNdSLcn0oxP2gvwzmdzGmMF-SSWxzigKEeZ9vLfdpm0LzqoKk_9ALNPzqip4yjSXgsRO9xFZ3EuXYc2ptW_ZPIilVkJzJGd654S9k2bdPulcCkTrBBJ6gX9ywIkFeBR2jQ2Ymi6ckvP47w-NqFfoIgCjOoFE3iPWbxy3RVgeznzfP8hl1mXOhICiNqcfmFjInWYTBrPGMl2CJqjPikYL2-EiowdcNvHaRG8Z-zbR-P9Jh7CVzjvk0934COg9loNH5gWArhRkPNXeul7wI8fzFkfWdDzAvWmGmUTHYKtpy8ubcUO3PWcraTUZPG-GHbuHpra5zJhG9sxYXqHUvJ1vbjOBI-qcZqyG5sRaOBfTPxIaf77hGkiIU3Qra71QgBoS9JH8bObV3wu0hm5W-lHYSyj587etTlmagwMwhrpmCzC3eXl8ccy6w26YSbNfMrBt3xBCCvYEqnbZB-HwLzR9EN0xlFI9ES5IBj_aO9hGXVlsIN1grXdggzbwxMsCmDJ3sU75kuuu3ZLAC08w9YOcFXy23dWmEelpiRGK-vQAxg2bwBcMUmXzgmkwFf3LxQPrmbttzloHoqGsjL1ue4k2z58ZiRf3kJ0GXtDBkY8T-uJeOOfpHrnmoO7P4cWRypJ9pN2Uf6S3cGmHLhTP6GjOiho6tARVMrOnz-ZAQnUOJb7zIxQzppYJTcQrHqqY-CplSUdarfCYkqtFvguyqnCg4YozbFG50yrkAdSlxOeSjoLBmQ1CR8_0kY66kRf1wzAa9IIhfoZBr0Of0OvM98JgOBj2Qj_sR5EfvHboT5s38PxeGAQ-aqNeH4e436FYvpZq7H6G9p_4-gs21ySB?type=png)](https://mermaid.live/edit#pako:eNqFVd9z2jgQ_lc0erqbgGNjAzkeOpNfvetNaNOYu3SK-yDsBSvYkiuLkjTJ_96VBASMZ6oXr3ZXu99-u5KfaSozoCM6L-Q6zZnSZHKRCIKrXs0WilU5SQsOQpPppftOOKhvzsWsCyXXNahpQu9htt0libjMlSyBvJD3XMFcPqIUszlTHIXrbAEJ3Qvyn4twLTIrHtlIt_tuF9taQGSJaAAVoNdSLcn0oxP2gvwzmdzGmMF-SSWxzigKEeZ9vLfdpm0LzqoKk_9ALNPzqip4yjSXgsRO9xFZ3EuXYc2ptW_ZPIilVkJzJGd654S9k2bdPulcCkTrBBJ6gX9ywIkFeBR2jQ2Ymi6ckvP47w-NqFfoIgCjOoFE3iPWbxy3RVgeznzfP8hl1mXOhICiNqcfmFjInWYTBrPGMl2CJqjPikYL2-EiowdcNvHaRG8Z-zbR-P9Jh7CVzjvk0934COg9loNH5gWArhRkPNXeul7wI8fzFkfWdDzAvWmGmUTHYKtpy8ubcUO3PWcraTUZPG-GHbuHpra5zJhG9sxYXqHUvJ1vbjOBI-qcZqyG5sRaOBfTPxIaf77hGkiIU3Qra71QgBoS9JH8bObV3wu0hm5W-lHYSyj587etTlmagwMwhrpmCzC3eXl8ccy6w26YSbNfMrBt3xBCCvYEqnbZB-HwLzR9EN0xlFI9ES5IBj_aO9hGXVlsIN1grXdggzbwxMsCmDJ3sU75kuuu3ZLAC08w9YOcFXy23dWmEelpiRGK-vQAxg2bwBcMUmXzgmkwFf3LxQPrmbttzloHoqGsjL1ue4k2z58ZiRf3kJ0GXtDBkY8T-uJeOOfpHrnmoO7P4cWRypJ9pN2Uf6S3cGmHLhTP6GjOiho6tARVMrOnz-ZAQnUOJb7zIxQzppYJTcQrHqqY-CplSUdarfCYkqtFvguyqnCg4YozbFG50yrkAdSlxOeSjoLBmQ1CR8_0kY66kRf1wzAa9IIhfoZBr0Of0OvM98JgOBj2Qj_sR5EfvHboT5s38PxeGAQ-aqNeH4e436FYvpZq7H6G9p_4-gs21ySB)
+[![](https://mermaid.ink/img/pako:eNqVVVlT2zAQ_is7esWExLGB5KEzJKGUTtKmcVo6jfug2EossCWPLHMU-O9dyW7IRVv0YK2017eH1o8kkjEjXbJI5V2UUKVh2gsF4CrK-VLRPAEuNFOCaZhd1tTPSsKsrwVTs5Cci9iSIVnj9ZS8q9hXbP7nFIainyiZMXiC91yxhbxHKqALqjgS5_GSbRgxVuHw8N1K33KYiEOxhTNKZRnDrG-3sZK3PDaqcHYVwBFc9Mf4PftVKob7BA0wteZmZYUhAJgZGEaJanZHH9bkzBr2MKShpDH0aEpFZIP6MJ2OA_C8NlwFdse7IBgCZizjgmouxUZcaxFsRiGzvNQIoV8Tn7BAGMW3EUgFfSk05WIDulkxZjIyPlbl2zGsSqE5pn02qYgtC2aNH3QiBQZXEdButJoHG6hXyPe6uMMyz0ytMdHBxeUeDwMUEww9VAR4jXvMkxGGXGLznTabzR2HZvUTKgRLC6N6TcVSrm5qG-g2kNEN02_AS_McZmd5nvLIFmgfYOvsxatvnY2-TR2gpU4c-DwZvcFjlsJsNASKz0UxE3Gxx2dwkzKqTB2KiN9wfWiP0Gq0D9D3tZynfF6d9mVqSKfsO-rm8SLF9r2Hj1xcU9cU8z9qWVfePLiqRJvsumyWbROyxa6SZNh1EK_yLcx_P4eMCrpk-KxHNREwdcsjtp23lUI8f5EdUE3ntNjb6hemzWWhl4oFX4bQ8jG1k4GZFNUAMZd_5sWg94YSRzRK2AuGCYv5viLbe8Rgdzi2bXWe0kLzvjVwBCOWSfVQaKnY392_ljujSs00-zy_xukAQXXeMhW0EUXQfgm81jqCXirniCpDhNRBa_hGIgewfTMcSWmxO862wNQT25T7KSTVgMThGJInHKGVyLC302prLTa-2Lmy6dq5DdrEIUvFY9Jd0LRgDslw7FJzJo9GOiQ6YRnmsYtkTNVNSELxjEo5FT-kzEhXqxLVlCyXycpImcf4ggacYj6z1a2y_46-xDFKuq7nWSOk-0juSfe41fDbnn_aabn-id_xfIc8oJDrN1w8uZ1Wq-Uenz475Jd12mycnvjtju91vGO36blexyEYIFZgVP2W7d_5-TelCTM3?type=png)](https://mermaid.live/edit#pako:eNqVVVlT2zAQ_is7esWExLGB5KEzJKGUTtKmcVo6jfug2EossCWPLHMU-O9dyW7IRVv0YK2017eH1o8kkjEjXbJI5V2UUKVh2gsF4CrK-VLRPAEuNFOCaZhd1tTPSsKsrwVTs5Cci9iSIVnj9ZS8q9hXbP7nFIainyiZMXiC91yxhbxHKqALqjgS5_GSbRgxVuHw8N1K33KYiEOxhTNKZRnDrG-3sZK3PDaqcHYVwBFc9Mf4PftVKob7BA0wteZmZYUhAJgZGEaJanZHH9bkzBr2MKShpDH0aEpFZIP6MJ2OA_C8NlwFdse7IBgCZizjgmouxUZcaxFsRiGzvNQIoV8Tn7BAGMW3EUgFfSk05WIDulkxZjIyPlbl2zGsSqE5pn02qYgtC2aNH3QiBQZXEdButJoHG6hXyPe6uMMyz0ytMdHBxeUeDwMUEww9VAR4jXvMkxGGXGLznTabzR2HZvUTKgRLC6N6TcVSrm5qG-g2kNEN02_AS_McZmd5nvLIFmgfYOvsxatvnY2-TR2gpU4c-DwZvcFjlsJsNASKz0UxE3Gxx2dwkzKqTB2KiN9wfWiP0Gq0D9D3tZynfF6d9mVqSKfsO-rm8SLF9r2Hj1xcU9cU8z9qWVfePLiqRJvsumyWbROyxa6SZNh1EK_yLcx_P4eMCrpk-KxHNREwdcsjtp23lUI8f5EdUE3ntNjb6hemzWWhl4oFX4bQ8jG1k4GZFNUAMZd_5sWg94YSRzRK2AuGCYv5viLbe8Rgdzi2bXWe0kLzvjVwBCOWSfVQaKnY392_ljujSs00-zy_xukAQXXeMhW0EUXQfgm81jqCXirniCpDhNRBa_hGIgewfTMcSWmxO862wNQT25T7KSTVgMThGJInHKGVyLC302prLTa-2Lmy6dq5DdrEIUvFY9Jd0LRgDslw7FJzJo9GOiQ6YRnmsYtkTNVNSELxjEo5FT-kzEhXqxLVlCyXycpImcf4ggacYj6z1a2y_46-xDFKuq7nWSOk-0juSfe41fDbnn_aabn-id_xfIc8oJDrN1w8uZ1Wq-Uenz475Jd12mycnvjtju91vGO36blexyEYIFZgVP2W7d_5-TelCTM3)
 
 ---
 
