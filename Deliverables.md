@@ -258,9 +258,10 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 <details>
 <summary>Deliverable 2: Solution Design + Functionality Preview</summary>
-# 1. Architecture & Data
 
-## 1.1 Deployment Diagram
+## 1. Architecture & Data
+
+### 1.1 Deployment Diagram
 
 Diagrama UML de despliegue: integración de software, hardware y redes. Cada nodo indica tecnologías con nombre y versión.
 
@@ -312,7 +313,7 @@ flowchart TB
 
 ---
 
-## 1.2 Component Diagram
+### 1.2 Component Diagram
 
 Diagrama de componentes: módulos de software y sus dependencias, con descripción por módulo.
 
@@ -363,11 +364,11 @@ flowchart LR
 
 ---
 
-## 1.3 Data Model (RDS)
+### 1.3 Data Model (RDS)
 
 Modelo relacional (RDS) en notación estándar. Entidades y relaciones según los modelos Django del proyecto.
 
-**Diagrama entidad-relación (código Mermaid):**
+**Diagrama entidad-relación# :**
 
 ```mermaid
 erDiagram
@@ -392,8 +393,8 @@ erDiagram
     MaintenanceTask ||--o| WorkOrder : "1:1 work_order"
 
     User {
-        int id PK
-        string email UK
+        int id
+        string email
         string password_hash
         string first_name
         string last_name
@@ -403,39 +404,39 @@ erDiagram
     }
 
     UserProfile {
-        int id PK
-        int user_id FK UK
+        int id
+        int user_id
         string phone
         json preferences
         json notification_settings
     }
 
     VehicleType {
-        int id PK
-        string name UK
+        int id
+        string name
         text description
         int maintenance_interval_days
         int maintenance_interval_km
     }
 
     Vehicle {
-        int id PK
-        string license_plate UK
-        string vin UK
+        int id
+        string license_plate
+        string vin
         string make
         string model
         int year
-        int vehicle_type_id FK
+        int vehicle_type_id
         string status
         int current_mileage
-        int assigned_driver_id FK
-        int created_by_id FK
+        int assigned_driver_id
+        int created_by_id
         bool is_deleted
     }
 
     VehicleTelemetry {
-        int id PK
-        int vehicle_id FK
+        int id
+        int vehicle_id
         datetime timestamp
         decimal engine_temp
         decimal fuel_level
@@ -443,8 +444,8 @@ erDiagram
     }
 
     VehicleAlert {
-        int id PK
-        int vehicle_id FK
+        int id
+        int vehicle_id
         string alert_type
         string severity
         text message
@@ -456,10 +457,10 @@ erDiagram
     }
 
     MaintenanceTask {
-        int id PK
-        int vehicle_id FK
-        int assignee_id FK
-        int created_by_id FK
+        int id
+        int vehicle_id
+        int assignee_id
+        int created_by_id
         string title
         string maintenance_type
         date scheduled_date
@@ -471,7 +472,7 @@ erDiagram
     }
 
     MaintenanceTemplate {
-        int id PK
+        int id
         string name
         string maintenance_type
         int estimated_duration
@@ -479,48 +480,48 @@ erDiagram
     }
 
     MaintenanceDocument {
-        int id PK
-        int task_id FK
+        int id
+        int task_id
         string file
         string filename
         int file_size
-        int uploaded_by_id FK
+        int uploaded_by_id
     }
 
     MaintenanceComment {
-        int id PK
-        int task_id FK
-        int user_id FK
+        int id
+        int task_id
+        int user_id
         text content
         datetime created_at
     }
 
     WorkOrder {
-        int id PK
-        int task_id FK UK
-        int assignee_id FK
+        int id
+        int task_id
+        int assignee_id
         string status
         date due_date
     }
 
     ComplianceRequirement {
-        int id PK
-        int vehicle_id FK
+        int id
+        int vehicle_id
         string requirement_type
         string name
         date expiration_date
     }
 
     AlertRule {
-        int id PK
-        string name UK
+        int id
+        string name
         int value_int
         bool enabled
     }
 
     AuditLog {
-        int id PK
-        int user_id FK
+        int id
+        int user_id
         string action
         string model_name
         string object_id
@@ -529,18 +530,19 @@ erDiagram
     }
 
     Playbook {
-        int id PK
-        string alert_type UK
+        int id
+        string alert_type
         string name
         json steps
     }
 
     Runbook {
-        int id PK
+        int id
         string alert_type
         string action_type
         json params
     }
 ```
+
 
 </details>
