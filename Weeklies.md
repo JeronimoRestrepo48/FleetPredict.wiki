@@ -47,3 +47,23 @@
 | **Valentina** | UI polish and accessibility check on alerts/predictions/reports views; User testing support for demo | None | New Sprint 2 UI components; Consistency and accessibility in new features |
 | **Juan Esteban** | Integration tests; Validated report generation in different environments; Demo support | None | Sprint 2 backend tasks; Integration tests for new modules |
 | **Samuel** | Kept Weeklies and wiki in sync; Final README review; Handoff notes and documentation | None | Update wiki with Sprint 2 scope; Support Sprint 2 setup; Optional: WeasyPrint fallback documentation |
+
+## Weekly 6 - Feb 26
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Paola** | Coordinated Sprint 2 scope and acceptance criteria; Led alignment between code and Deliverable 2 template | None | Review architecture and mockups docs; Support video script; Sprint 2 demo prep |
+| **Jerónimo** | Sprint 2 folder and Deliverable 2 docs: Architecture & Data (Deployment, Component, ER in Mermaid), Mockups (Mermaid + HTML wireframes FR6/FR7/FR9), Repository checklist, Video/PM templates; Recommendations applied (jinja2, .gitignore, ML in static, DB out of Git, GitHub Flow, User(s) in requirements) | Mermaid erDiagram syntax (PK/FK/UK in attributes) fixed for GitHub render | Finish any pending Sprint 2 features; Support video recording; Wiki content draft |
+| **Valentina** | UI for health indicators, alerts, and predictions; Contributed to design consistency in new views | None | Polish mockups/wireframes if needed; Accessibility check; User testing for Sprint 2 flows |
+| **Juan Esteban** | Integration tests and report generation validation; Backend support for Sprint 2 features | None | Tests for new Sprint 2 flows; Support video evidence (demo steps); Environment checks |
+| **Samuel** | README and wiki updates; Sprint 2 requirements table and documentation structure | None | Consolidate Sprint 2 docs for Wiki; Support retrospective; Handoff and checklist (03-Repository) |
+
+## Weekly 7 - March 5
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Paola** | Reviewed architecture and mockups; Supported video script and structure | None | Final review of Wiki entry; Lead Deliverable 2 submission; Sprint 3 planning |
+| **Jerónimo** | Completed Sprint 2 docs and diagram fixes; Supported video and Wiki content | None | Video recording support; Wiki copy/edit; Sprint 2 retrospective participation |
+| **Valentina** | UI polish and accessibility on Sprint 2 views; Mockup/wireframe alignment with app | None | Appear in video (evidence or pitch); Support Wiki formatting; Demo flow check |
+| **Juan Esteban** | Tests and demo evidence steps; Environment validation for reports and predictions | None | Video evidence segment; Repository checklist verification (commits, README); Sprint 3 prep |
+| **Samuel** | Consolidated Sprint 2 docs for Wiki; Repository checklist and project management templates | None | Publish Wiki entry from Sprint 2 markdown; Retrospective notes; Update Weeklies and wiki index |
