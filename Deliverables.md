@@ -499,4 +499,8 @@ The diagram above is the **relational data model (RDS)** for FleetPredict Pro. I
 
 Primary keys and foreign keys are implied by the relationship lines (e.g. `user_id` in UserProfile references User). The model supports role-based access (User.role), vehicle health (alerts and telemetry), maintenance history, and auditability.
 
+## 2. Mockups
+
+<img width="1920" height="928" alt="Captura desde 2026-03-03 08-26-51" src="https://github.com/user-attachments/assets/7a065e8d-d193-401d-bbed-015fdf8ef5ba" />
+
 </details>
