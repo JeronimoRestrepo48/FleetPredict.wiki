@@ -501,6 +501,14 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 2. Mockups
 
-<img width="1920" height="700" alt="Captura desde 2026-03-03 08-26-51" src="https://github.com/user-attachments/assets/7a065e8d-d193-401d-bbed-015fdf8ef5ba" />
+### FR6 - Vehicle health indicators
+<img width="1920" height="650" alt="Captura desde 2026-03-03 08-26-51" src="https://github.com/user-attachments/assets/7a065e8d-d193-401d-bbed-015fdf8ef5ba" />
 
+### FR9 - Failure prediction engine
+<img width="1920" height="650" alt="Captura desde 2026-03-03 08-27-52" src="https://github.com/user-attachments/assets/0194110b-8d75-480b-bf16-546728a70768" />
+
+### FR8 - Alert configuration
+<img width="1920" height="650" alt="Captura desde 2026-03-03 08-26-02" src="https://github.com/user-attachments/assets/067b4054-9b01-4c14-8fc3-9e31d6e5d133" />
+
+### FR7 - Send notifications
 </details>
