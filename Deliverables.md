@@ -485,5 +485,18 @@ erDiagram
         json params
     }
 ```
+**Description of the Data Model**
+
+The diagram above is the **relational data model (RDS)** for FleetPredict Pro. It shows how persistent data is structured and how entities relate to each other.
+
+- **Core identity and access:** **User** and **UserProfile** form the identity layer. Each user has one profile (1:1). Users create vehicles, are assigned as drivers, and are linked to maintenance tasks (assignee, created_by), documents, comments, work orders, and audit logs.
+
+- **Fleet and telemetry:** **VehicleType** defines categories (e.g. truck, sedan). **Vehicle** belongs to one type and has many **VehicleTelemetry** readings and **VehicleAlert** records. Vehicles also have **ComplianceRequirement** rows (inspections, certifications, etc.). **Playbook** and **Runbook** store SOC procedures and actions by alert type.
+
+- **Maintenance:** **MaintenanceTask** is the central entity: it is tied to a vehicle, an assignee, and a creator. Each task can have many **MaintenanceDocument** attachments and **MaintenanceComment** entries, and optionally one **WorkOrder** (1:1). **MaintenanceTemplate** holds reusable task templates (no direct relation drawn; used when creating tasks).
+
+- **Dashboard and reporting:** **AlertRule** holds global alert thresholds. **AuditLog** records user actions (create, update, delete, login, logout) with user, action, model, object id, and timestamp.
+
+Primary keys and foreign keys are implied by the relationship lines (e.g. `user_id` in UserProfile references User). The model supports role-based access (User.role), vehicle health (alerts and telemetry), maintenance history, and auditability.
 
 </details>
