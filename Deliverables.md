@@ -501,6 +501,6 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 2. Mockups
 
-<img width="1920" height="928" alt="Captura desde 2026-03-03 08-26-51" src="https://github.com/user-attachments/assets/7a065e8d-d193-401d-bbed-015fdf8ef5ba" />
+<img width="1920" height="700" alt="Captura desde 2026-03-03 08-26-51" src="https://github.com/user-attachments/assets/7a065e8d-d193-401d-bbed-015fdf8ef5ba" />
 
 </details>
