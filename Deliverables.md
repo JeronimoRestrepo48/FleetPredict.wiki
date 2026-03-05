@@ -281,7 +281,7 @@ UML deployment diagram: integration of software, hardware, and networks. Each no
 
 **Deployment diagram:**
 
-<img width="1805" height="900" alt="ZLRBSjis5DtpAswzgJmZZ_jmDfes4rjotCnG5clAyKORYBoM48C02u1EdDZ_tWEGaYXRdQaM97ZVhtEX3yuBwvjA9J_vDLTCjH9I9rvwnVHHCVlCSYaBJvarT48JhfLvgbXxcaYnigAYmUqqFLxeYV22xfNvwaPKA1aalA6bA1vObyFD8T2SDrQic0G--PjdguKYn_PH5koIn3r8NOjWsGhzuBYcirzwH6rA3iJVtlM8jIXBgLVqwxj4yNt" src="https://github.com/user-attachments/assets/fb12ba50-a4f5-4b56-92a4-fe2d1455a75c" />
+<img width="1805" height="700" alt="ZLRBSjis5DtpAswzgJmZZ_jmDfes4rjotCnG5clAyKORYBoM48C02u1EdDZ_tWEGaYXRdQaM97ZVhtEX3yuBwvjA9J_vDLTCjH9I9rvwnVHHCVlCSYaBJvarT48JhfLvgbXxcaYnigAYmUqqFLxeYV22xfNvwaPKA1aalA6bA1vObyFD8T2SDrQic0G--PjdguKYn_PH5koIn3r8NOjWsGhzuBYcirzwH6rA3iJVtlM8jIXBgLVqwxj4yNt" src="https://github.com/user-attachments/assets/fb12ba50-a4f5-4b56-92a4-fe2d1455a75c" />
 
 
 **Data flow summary (deployment diagram):**
