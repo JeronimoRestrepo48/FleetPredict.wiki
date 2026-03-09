@@ -530,6 +530,117 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 4. Video
 
+### Block 1: Pitch — [00:01:00] *(1 min)*
+**Presenter:** Valentina 
+
+---
+
+**[0:00–0:15] Greeting**
+
+> Hi, we're the FleetPredict Pro team.
+
+---
+
+**[0:15–0:35] Team members**
+
+> We're a five-person team: Paola Vallejo as Product Owner and Lead Dev; Jerónimo Restrepo, Valentina Hidalgo, Juan Esteban Restrepo, and Samuel Granados as developers.
+
+---
+
+**[0:35–0:50] Project name & problem**
+
+> FleetPredict Pro is our predictive maintenance application for fleets. The problem we're tackling: transportation companies lose money to unexpected breakdowns and reactive maintenance. Fleet managers lack a clear view of their vehicles' actual condition.
+
+---
+
+**[0:50–1:00] Solution & where you are / where you want to go**
+
+> Our solution is a web platform that provides per-vehicle health indicators, alerts, failure predictions, and reports. In Sprint 2 we implemented health indicators, notifications, the failure prediction engine, and alert configuration. Next: PDF reports, security improvements, and new features for the upcoming sprint.
+
+---
+
+### Block 2: Requirements explanation — [00:02:00] *(2 min)*
+**Presenters:** All members
+
+---
+
+**[0:00–0:30] FR6 – Vehicle health indicators**
+*Juan Esteban*
+
+> The first requirement is FR6, vehicle health indicators. Each vehicle shows a green, yellow, or red status based on its maintenance history, telemetry, and alerts. This indicator appears in the vehicle list, detail view, and dashboard, and clicking it shows why it has that status.
+
+---
+
+**[0:30–1:00] FR7 – Send notifications**
+*Valentina*
+
+> FR7 is the notification system. It includes an alerts center in the app—for example from the bell icon in the bar—with filters, mark as read, and dismiss. We also send emails for critical or high-priority alerts based on the user's preferences in their profile.
+
+---
+
+**[1:00–1:30] FR9 – Failure prediction engine**
+*Jeronimo*
+
+> FR9 is the failure prediction engine. It shows recommendations with vehicle, failure type, confidence level, and estimated time window. The user can review the detail, create maintenance tasks, or dismiss the prediction. The view is under "Failure predictions" and is available to roles with report permissions.
+
+---
+
+**[1:30–2:00] FR8 – Alert configuration**
+*Samuel*
+
+> FR8 is alert configuration. Users with permissions can adjust thresholds and rules—for example, days until maintenance, confidence levels—to decide when alerts are triggered. This controls how often and how relevant notifications are.
+
+---
+
+### Block 3: Evidence of compliance — [00:02:00] *(2 min)*
+**Presenters:** All or several members (live demo)
+
+---
+
+**[0:00–0:30] FR6 – Demo**
+*Juan Esteban* 
+
+> *(Show on screen)*
+> - Vehicle list with green/yellow/red health badges.
+> - Click on the indicator to show explanation in modal or panel.
+> - Dashboard with health summary (counts by color).
+
+---
+
+**[0:30–1:00] FR7 – Demo**
+*Jeronimo*
+
+> *(Show on screen)*
+> - Bell icon with unread alerts badge.
+> - Notifications panel with list, filters, mark read and dismiss.
+> - Go to profile and show email and notification type preferences.
+
+---
+
+**[1:00–1:30] FR9 – Demo**
+*Jeronimo*
+
+> *(Show on screen)*
+> - "Failure predictions" view with table (vehicle, type, confidence, timeframe).
+> - Click a row to view detail.
+> - Buttons: create maintenance task and dismiss.
+
+---
+
+**[1:30–2:00] FR8 – Demo**
+*Samuel*
+
+> *(Show on screen)*
+> - Alert rules view (e.g. `/alert-rules/`).
+> - Show form or table of configurable thresholds (days, levels, types).
+> - Optional: show how a rule change affects alert generation.
+
+---
+
+### Closing — [~0:15]
+**Presenter:** Samuel
+
+> That wraps up Sprint 2 for FleetPredict Pro. You can check the code in the repository and follow our progress on the wiki. Thanks for watching.
 
 
 </details>
