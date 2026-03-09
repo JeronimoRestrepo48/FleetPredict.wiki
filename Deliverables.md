@@ -513,7 +513,7 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 ### FR9 - Failure prediction engine
 <img width="1920" height="500" alt="Captura desde 2026-03-03 08-27-52" src="https://github.com/user-attachments/assets/0194110b-8d75-480b-bf16-546728a70768" />
 
-<img width="1920" height="928" alt="Captura desde 2026-03-09 01-22-26" src="https://github.com/user-attachments/assets/cd8b8918-9c81-4349-9d87-cb4a9385e79a" />
+<img width="1920" height="500" alt="Captura desde 2026-03-09 01-22-26" src="https://github.com/user-attachments/assets/cd8b8918-9c81-4349-9d87-cb4a9385e79a" />
 
 ### FR8 - Alert configuration
 <img width="1920" height="500" alt="Captura desde 2026-03-03 08-26-02" src="https://github.com/user-attachments/assets/067b4054-9b01-4c14-8fc3-9e31d6e5d133" />
