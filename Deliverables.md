@@ -273,7 +273,7 @@ UML deployment diagram: integration of software, hardware, and networks. Each no
 | Compute | VM or Container (EC2, Cloud Run, App Service, Render) | Python 3.10+, Daphne 4.x |
 | Web framework | Django | 5.x |
 | WebSockets | Django Channels | 4.x |
-| Managed Database | PostgreSQL (RDS, Cloud SQL, Azure DB) | 15.x |
+| Managed Database | SQLite (RDS, Cloud SQL, Azure DB) | 15.x |
 | Managed Redis | ElastiCache, Memorystore, Azure Cache | 6.x |
 | Object Storage | S3, Cloud Storage, Blob | media, static, ML models |
 | ML / prediction | scikit-learn, joblib | 1.3+ |
@@ -287,7 +287,7 @@ UML deployment diagram: integration of software, hardware, and networks. Each no
 **Data flow summary (deployment diagram):**
 
 - **Client → Backend (data sent to the backend):** Browsers send **HTTPS GET** (pages, lists, filters, API), **HTTPS POST** (login, forms, CRUD for vehicles, maintenance, users), and **WSS** to subscribe to live telemetry per vehicle (`/ws/telemetry/subscribe/<id>/`). The telemetry source (simulator or IoT gateway) sends **WSS** messages to `/ws/telemetry/` with JSON payloads (vehicle_id, engine_temp, fuel_level, mileage, etc.).
-- **Backend consumption:** The app server (Daphne/ASGI) receives HTTP and WebSocket connections from the load balancer. It **reads/writes PostgreSQL** (ORM) for users, vehicles, telemetry, alerts, maintenance tasks, and audit logs; **publishes to Redis** channel layers to broadcast telemetry updates to subscribed browsers; **reads** the ML model and training data from object storage and **writes** media uploads; and **sends** alert emails via SMTP when needed.
+- **Backend consumption:** The app server (Daphne/ASGI) receives HTTP and WebSocket connections from the load balancer. It **reads/writes SQLite** (ORM) for users, vehicles, telemetry, alerts, maintenance tasks, and audit logs; **publishes to Redis** channel layers to broadcast telemetry updates to subscribed browsers; **reads** the ML model and training data from object storage and **writes** media uploads; and **sends** alert emails via SMTP when needed.
 - **Backend → Client (data sent to the client):** The server responds with **HTML** (rendered pages) and **WebSocket frames** (real-time telemetry pushed to subscribed browsers). Browsers also load **CSS/JS** from Bootstrap CDN via GET.
 ---
 
@@ -525,7 +525,10 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 3. Repository
 
-**Links:** [https://github.com/JeronimoRestrepo48/FleetPredict](https://github.com/JeronimoRestrepo48/FleetPredict)
+**Links:** 
+- **Repo:** [https://github.com/JeronimoRestrepo48/FleetPredict](https://github.com/JeronimoRestrepo48/FleetPredict)
+
+## Video
 
 
 </details>
