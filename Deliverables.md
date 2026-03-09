@@ -516,8 +516,14 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 ### FR8 - Alert configuration
 <img width="1920" height="500" alt="Captura desde 2026-03-03 08-26-02" src="https://github.com/user-attachments/assets/067b4054-9b01-4c14-8fc3-9e31d6e5d133" />
 
+<img width="1920" height="500" alt="Captura desde 2026-03-09 01-10-44" src="https://github.com/user-attachments/assets/d8d78bef-076e-44cd-a2c5-9f8a736784d2" />
+
 ### FR7 - Send notifications
 <img width="1920" height="500" alt="Captura desde 2026-03-09 00-54-02" src="https://github.com/user-attachments/assets/f0fd6337-658d-4e21-858c-31fdd34abb4e" />
+
+## 3. Repository
+
+**Links:** [https://github.com/JeronimoRestrepo48/FleetPredict](https://github.com/JeronimoRestrepo48/FleetPredict)
 
 
 </details>
