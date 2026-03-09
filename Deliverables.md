@@ -517,4 +517,6 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 <img width="1920" height="600" alt="Captura desde 2026-03-03 08-26-02" src="https://github.com/user-attachments/assets/067b4054-9b01-4c14-8fc3-9e31d6e5d133" />
 
 ### FR7 - Send notifications
+<img width="1920" height="600" alt="Captura desde 2026-03-09 01-02-03" src="https://github.com/user-attachments/assets/f301955a-430a-4244-b8df-8c8bae96ce8e" />
+
 </details>
