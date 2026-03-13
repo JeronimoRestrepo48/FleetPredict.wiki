@@ -644,5 +644,9 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 > That wraps up Sprint 2 for FleetPredict Pro. You can check the code in the repository and follow our progress on the wiki. Thanks for watching.
 
+## 5. Project Management
+
+- **Weeklies:** [Weeklies](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Weeklies)
+- **Retrospectives** [Retrospectives](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Retrospectives)
 
 </details>
