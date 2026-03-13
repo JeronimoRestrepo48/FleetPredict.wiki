@@ -528,6 +528,21 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 **Links:** 
 - **Repo:** [https://github.com/JeronimoRestrepo48/FleetPredict](https://github.com/JeronimoRestrepo48/FleetPredict)
 
+### Checklist
+
+| Requirement | Status | Notes |
+|-------------|--------|--------|
+| GitHub repository with commits from **each team member** | ☐ | Each member must have at least one commit with a descriptive message. |
+| **Commit messages** clear and descriptive | ☐ | Avoid generic messages ("fix", "update"); describe what changed. |
+| **requirements.txt** with all libraries needed to run the program | ✅ | In `dev/requirements.txt` (includes Django, channels, jinja2, scikit-learn, etc.). |
+| **README** with run instructions, commands, and parameters | ✅ | In `dev/README.md`: installation, migrations, environment variables, quick start, credentials. |
+
+### File locations
+
+- **Requirements and execution:** `dev/requirements.txt`, `dev/README.md`
+- **Quick start:** from `dev/`: `pip install -r requirements.txt`, `python manage.py migrate`, `python manage.py createsuperuser`, and optionally `./start_all.sh` for server + telemetry simulator.
+- **Environment variables:** described in `dev/README.md` (e.g. `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `EMAIL_BACKEND`).
+
 ## 4. Video
 
 - **URL video:** [Sprint 2](https://youtu.be/34iUSlx2TO0)
