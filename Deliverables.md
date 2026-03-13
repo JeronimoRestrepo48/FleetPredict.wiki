@@ -647,6 +647,6 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 ## 5. Project Management
 
 - **Weeklies:** [Weeklies](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Weeklies)
-- **Retrospectives** [Retrospectives](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Retrospectives)
+- **Retrospectives:** [Retrospectives](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Retrospectives)
 
 </details>
