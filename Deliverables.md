@@ -258,7 +258,7 @@ Each requirement shall possess the following characteristics: **Necessary**, **I
 
 <details>
 <summary>Deliverable 2: Solution Design + Functionality Preview</summary>
-
+>Wiki: [https://github.com/JeronimoRestrepo48/FleetPredict.wiki.git](https://github.com/JeronimoRestrepo48/FleetPredict.wiki.git)
 ## 1. Architecture & Data
 
 ### 1.1 Deployment Diagram
