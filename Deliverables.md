@@ -525,15 +525,15 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 3. Repository
 
-**Links:** 
+### Links
 - **Repo:** [https://github.com/JeronimoRestrepo48/FleetPredict](https://github.com/JeronimoRestrepo48/FleetPredict)
 
 ### Checklist
 
 | Requirement | Status | Notes |
 |-------------|--------|--------|
-| GitHub repository with commits from **each team member** | ☐ | Each member must have at least one commit with a descriptive message. |
-| **Commit messages** clear and descriptive | ☐ | Avoid generic messages ("fix", "update"); describe what changed. |
+| GitHub repository with commits from **each team member** | ✅ | Each member must have at least one commit with a descriptive message. |
+| **Commit messages** clear and descriptive | ✅ | Avoid generic messages ("fix", "update"); describe what changed. |
 | **requirements.txt** with all libraries needed to run the program | ✅ | In `dev/requirements.txt` (includes Django, channels, jinja2, scikit-learn, etc.). |
 | **README** with run instructions, commands, and parameters | ✅ | In `dev/README.md`: installation, migrations, environment variables, quick start, credentials. |
 
