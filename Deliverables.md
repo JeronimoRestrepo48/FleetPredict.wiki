@@ -530,7 +530,7 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 
 ## 4. Video
 
-- ** URL video: ** [Sprint 2](https://youtu.be/34iUSlx2TO0)
+- **URL video:** [Sprint 2](https://youtu.be/34iUSlx2TO0)
 
 ### Block 1: Pitch — [00:01:00] *(1 min)*
 **Presenter:** Valentina 
