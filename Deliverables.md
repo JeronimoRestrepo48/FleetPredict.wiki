@@ -495,6 +495,9 @@ erDiagram
         json params
     }
 ```
+
+**Link:** https://acortar.link/Oj3fad
+
 **Description of the Data Model**
 
 The diagram above is the **relational data model (RDS)** for FleetPredict Pro. It shows how persistent data is structured and how entities relate to each other.
