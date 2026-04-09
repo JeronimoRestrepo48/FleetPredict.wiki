@@ -677,6 +677,598 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 <details>
 <summary>Deliverable 3 - MVP</summary>
 
+## 1. Architecture & Data (Updated – Sprint 3)
+
+### 1.1 Deployment Diagram (Updated)
+
+Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route optimizer (FR17), inventory (FR20), supplier management (FR26), and dashboard customization (FR28).
+
+**Updated technologies table:**
+
+| Node / element | Technology | Version / Notes |
+|----------------|------------|-----------------|
+| Load Balancer | Provider LB (ALB, Cloud LB, etc.) | HTTPS 443, WSS 443, SSL termination |
+| Compute | VM or Container (EC2, Cloud Run, etc.) | Python 3.10+, Daphne 4.x |
+| Web framework | Django | 5.x |
+| WebSockets | Django Channels | 4.x |
+| Managed Database | PostgreSQL (RDS, Cloud SQL, Azure DB) | 15.x |
+| Managed Redis | ElastiCache, Memorystore, Azure Cache | 6.x |
+| Object Storage | S3, Cloud Storage, Blob | media, static, ML models |
+| ML / prediction | scikit-learn, joblib | 1.3+ |
+| PDF templates | LaTeX (pdflatex), Jinja2 | 3.1+ |
+| Maps / tiles | OpenStreetMap via Leaflet.js | 1.9 (CDN) |
+| Charts | Chart.js | 4.x (CDN) |
+
+**Deployment diagram (Mermaid code):**
+
+```mermaid
+flowchart LR
+    subgraph clients [Client devices]
+        subgraph pc [Client - PC]
+            EnvPC["Windows, macOS"]
+            BrowserPC["Browser"]
+            EnvPC --> BrowserPC
+        end
+        subgraph mobile [Client - Mobile]
+            EnvMob["Android, iOS"]
+            BrowserMob["Browser"]
+            EnvMob --> BrowserMob
+        end
+    end
+
+    subgraph cloud [Cloud Server - GCP / AWS / Azure / Render]
+        subgraph execenv [Execution environment - Linux]
+            subgraph os [Operating system]
+                Python["Python 3.10+"]
+                Pip["pip"]
+                Git["git"]
+            end
+            subgraph projectlibs [Dependencies]
+                Django["Django 5.x"]
+                Pillow["Pillow"]
+                Channels["channels"]
+                Daphne["Daphne"]
+                Jinja2["Jinja2"]
+                Sklearn["scikit-learn"]
+                Joblib["joblib"]
+            end
+            subgraph fleetpredict [FleetPredict Django project]
+                Reqs["requirements.txt"]
+                AppUsers["apps.users"]
+                AppVehicles["apps.vehicles"]
+                AppMaint["apps.maintenance"]
+                AppDashboard["apps.dashboard"]
+                AppReports["apps.reports"]
+                AppRoutes["apps.routes"]
+                AppInventory["apps.inventory"]
+                Reqs --> projectlibs
+            end
+        end
+        subgraph database [Database - PostgreSQL]
+            TblUser["User"]
+            TblVehicle["Vehicle"]
+            TblTask["MaintenanceTask"]
+            TblAlert["VehicleAlert"]
+            TblSensor["SensorReading"]
+            TblGPS["GPSReading"]
+            TblRoute["Route"]
+            TblSparePart["SparePart"]
+            TblSupplier["Supplier"]
+            TblDashLayout["DashboardLayout"]
+        end
+    end
+
+    subgraph external [External services]
+        LB["Load Balancer\nHTTPS / WSS"]
+        Bootstrap["Bootstrap CDN"]
+        Redis["Managed Redis\nChannel layers"]
+        OSMTiles["OpenStreetMap\nTile Server"]
+        ChartJS["Chart.js CDN"]
+    end
+
+    BrowserPC -->|HTTP| LB
+    BrowserMob -->|HTTP| LB
+    LB -->|HTTPS WSS| Django
+    Django --> database
+    Django -->|HTTP| Bootstrap
+    Django --> Redis
+    BrowserPC -->|GET tiles| OSMTiles
+    BrowserMob -->|GET tiles| OSMTiles
+    BrowserPC -->|GET| ChartJS
+    BrowserMob -->|GET| ChartJS
+```
+
+**Data flow summary:**
+
+- **Client → Backend:** HTTPS GET/POST (pages, forms, CRUD for vehicles, maintenance, inventory, routes, sensors). WSS for telemetry. CSV file uploads for sensor data (FR18) and inventory.
+- **Backend consumption:** ORM to PostgreSQL for all models including new SensorReading, GPSReading, DrivingPattern, Route, RouteSuggestion, SparePart, StockMovement, Supplier, SupplierPart, DashboardLayout. Redis for channel layers. Object storage for media, ML models.
+- **Backend → Client:** HTML rendered pages, WebSocket frames (telemetry), Leaflet.js map tiles from OpenStreetMap (FR19), Chart.js graphs from CDN (FR18, FR19).
+
+---
+
+### 1.2 Component Diagram (Updated)
+
+Updated to include Sprint 3 apps and requirements.
+
+```mermaid
+flowchart LR
+    subgraph reqs [Requirements]
+        direction TB
+        subgraph req_users [users]
+            R1(("FR1\nRole-based access"))
+            R21(("FR21\nUser profile"))
+        end
+        subgraph req_vehicles [vehicles]
+            R2(("FR2\nVehicle registry"))
+            R6(("FR6\nHealth indicators"))
+            R7(("FR7\nNotifications"))
+            R8(("FR8\nAlert config"))
+            R9(("FR9\nFailure prediction"))
+            R18(("FR18\nSensor data"))
+            R19(("FR19\nGPS data"))
+        end
+        subgraph req_maint [maintenance]
+            R4(("FR4\nMaintenance mgmt"))
+            R5(("FR5\nMaint history"))
+        end
+        subgraph req_dash [dashboard]
+            R3(("FR3\nDashboard"))
+            R28(("FR28\nDash customization"))
+        end
+        subgraph req_routes [routes]
+            R17(("FR17\nRoute optimizer"))
+        end
+        subgraph req_inventory [inventory]
+            R20(("FR20\nSpare parts"))
+            R26(("FR26\nSuppliers"))
+        end
+    end
+
+    subgraph config [Project config]
+        direction TB
+        Settings["settings.py"]
+        URLs["urls.py"]
+        ASGI["asgi.py"]
+        ContextProc["context_processors"]
+    end
+
+    subgraph apps [Django apps]
+        direction TB
+        subgraph auth [apps.users]
+            UserModels["User, UserProfile"]
+            UserViews["views"]
+            UserForms["forms"]
+        end
+        subgraph fleet [apps.vehicles]
+            VehicleModels["Vehicle, Alert, Telemetry\nSensorReading, GPSReading\nDrivingPattern"]
+            VehicleViews["views"]
+            VehicleML["ml predictor"]
+            VehicleConsumers["WebSocket"]
+        end
+        subgraph maint [apps.maintenance]
+            MaintModels["Task, Template, WorkOrder"]
+            MaintViews["views"]
+        end
+        subgraph dash [apps.dashboard]
+            DashModels["AlertRule, AuditLog\nDashboardLayout"]
+            DashViews["views"]
+        end
+        subgraph rep [apps.reports]
+            ReportViews["views"]
+            PDFUtils["LaTeX + Jinja2"]
+        end
+        subgraph routes [apps.routes]
+            RouteModels["Route, RouteSuggestion"]
+            RouteViews["views"]
+            RouteOptimizer["optimizer"]
+        end
+        subgraph inv [apps.inventory]
+            InvModels["SparePart, StockMovement\nPartUsage, Supplier\nSupplierPart"]
+            InvViews["views"]
+        end
+    end
+
+    subgraph external [External]
+        direction TB
+        DjangoAuth["Django Auth"]
+        ChannelsLib["channels"]
+        SklearnLib["scikit-learn"]
+        LeafletLib["Leaflet.js"]
+        ChartJSLib["Chart.js"]
+    end
+
+    config --> auth
+    config --> fleet
+    config --> maint
+    config --> dash
+    config --> rep
+    config --> routes
+    config --> inv
+    auth --> fleet
+    auth --> maint
+    auth --> dash
+    auth --> rep
+    fleet --> maint
+    fleet --> dash
+    fleet --> routes
+    maint --> rep
+    maint --> inv
+    dash --> rep
+    DjangoAuth --> auth
+    ChannelsLib --> fleet
+    SklearnLib --> fleet
+    LeafletLib --> fleet
+    ChartJSLib --> fleet
+
+    R1 -.-> auth
+    R21 -.-> auth
+    R2 -.-> fleet
+    R6 -.-> fleet
+    R7 -.-> fleet
+    R8 -.-> fleet
+    R9 -.-> fleet
+    R18 -.-> fleet
+    R19 -.-> fleet
+    R4 -.-> maint
+    R5 -.-> maint
+    R3 -.-> dash
+    R28 -.-> dash
+    R17 -.-> routes
+    R20 -.-> inv
+    R26 -.-> inv
+```
+
+**Requirement–component mapping (updated):**
+
+| Requirement | Description | App |
+|-------------|-------------|-----|
+| FR1 | Role-based access control | apps.users |
+| FR21 | User profile management | apps.users |
+| FR2 | Vehicle registry | apps.vehicles |
+| FR6 | Vehicle health indicators | apps.vehicles |
+| FR7 | Send notifications | apps.vehicles |
+| FR8 | Alert configuration | apps.vehicles / apps.dashboard |
+| FR9 | Failure prediction engine | apps.vehicles |
+| FR18 | Sensor data integration | apps.vehicles |
+| FR19 | GPS and driving data | apps.vehicles |
+| FR4 | Maintenance management system | apps.maintenance |
+| FR5 | Maintenance history per vehicle | apps.maintenance |
+| FR3 | Monitoring dashboard | apps.dashboard |
+| FR28 | Dashboard customization | apps.dashboard |
+| FR17 | Route optimizer | apps.routes |
+| FR20 | Spare parts and inventory | apps.inventory |
+| FR26 | Supplier management | apps.inventory |
+
+**Module summary (updated):**
+
+| Module | Description | Dependencies |
+|--------|-------------|--------------|
+| **apps.users** | Authentication, profiles, roles. | Django auth, sessions |
+| **apps.vehicles** | Vehicle registry, types, telemetry, alerts, ML prediction, sensor data (FR18), GPS/driving (FR19). | users, dashboard, scikit-learn, Leaflet.js, Chart.js |
+| **apps.maintenance** | Maintenance tasks, templates, work orders, history, documents. | users, vehicles |
+| **apps.dashboard** | Dashboards by role, alerts, predictions, alert rules, audit log, custom layouts (FR28). | users, vehicles, maintenance |
+| **apps.reports** | PDF reports (LaTeX + Jinja2), trends, costs, comparisons. | users, vehicles, maintenance |
+| **apps.routes** | Route planner, route suggestions, route history (FR17). | vehicles |
+| **apps.inventory** | Spare parts, stock movements, part usage, suppliers, supplier comparison (FR20, FR26). | maintenance |
+| **fleetpredict** | Django config (settings, urls, ASGI/WSGI), context processors. | All apps |
+
+---
+
+### 1.3 Data Model (Updated)
+
+Updated entity-relationship diagram including all Sprint 3 entities.
+
+```mermaid
+erDiagram
+    User ||--o| UserProfile : "1:1 profile"
+    User ||--o{ Vehicle : "created_by"
+    User ||--o{ Vehicle : "assigned_driver"
+    User ||--o{ MaintenanceTask : "assignee"
+    User ||--o{ MaintenanceTask : "created_by"
+    User ||--o{ AuditLog : "user"
+    User ||--o{ MaintenanceDocument : "uploaded_by"
+    User ||--o{ MaintenanceComment : "user"
+    User ||--o{ WorkOrder : "assignee"
+    User ||--o| DashboardLayout : "1:1 layout"
+    User ||--o{ Route : "created_by"
+    User ||--o{ SparePart : "created_by"
+    User ||--o{ StockMovement : "created_by"
+
+    VehicleType ||--o{ Vehicle : "vehicle_type"
+    Vehicle ||--o{ VehicleTelemetry : "telemetry"
+    Vehicle ||--o{ VehicleAlert : "alerts"
+    Vehicle ||--o{ MaintenanceTask : "maintenance_tasks"
+    Vehicle ||--o{ ComplianceRequirement : "compliance"
+    Vehicle ||--o{ SensorReading : "sensor_readings"
+    Vehicle ||--o{ GPSReading : "gps_readings"
+    Vehicle ||--o{ DrivingPattern : "driving_patterns"
+    Vehicle ||--o{ Route : "routes"
+
+    MaintenanceTask ||--o{ MaintenanceDocument : "documents"
+    MaintenanceTask ||--o{ MaintenanceComment : "comments"
+    MaintenanceTask ||--o| WorkOrder : "1:1 work_order"
+    MaintenanceTask ||--o{ StockMovement : "stock_movements"
+    MaintenanceTask ||--o{ PartUsage : "part_usages"
+
+    Route ||--o{ RouteSuggestion : "suggestions"
+    SparePart ||--o{ StockMovement : "movements"
+    SparePart ||--o{ PartUsage : "usages"
+    SparePart ||--o{ SupplierPart : "supplier_links"
+    Supplier ||--o{ SupplierPart : "supplied_parts"
+
+    User {
+        int id
+        string email
+        string password_hash
+        string first_name
+        string last_name
+        string role
+        bool is_active
+        datetime date_joined
+    }
+
+    UserProfile {
+        int id
+        int user_id
+        string phone
+        json preferences
+        json notification_settings
+    }
+
+    VehicleType {
+        int id
+        string name
+        text description
+        int maintenance_interval_days
+        int maintenance_interval_km
+    }
+
+    Vehicle {
+        int id
+        string license_plate
+        string vin
+        string make
+        string model
+        int year
+        int vehicle_type_id
+        string status
+        int current_mileage
+        int assigned_driver_id
+        int created_by_id
+        bool is_deleted
+    }
+
+    VehicleTelemetry {
+        int id
+        int vehicle_id
+        datetime timestamp
+        decimal engine_temp
+        decimal fuel_level
+        json payload
+    }
+
+    VehicleAlert {
+        int id
+        int vehicle_id
+        string alert_type
+        string severity
+        text message
+        decimal confidence
+        string timeframe_text
+        datetime created_at
+        datetime read_at
+        string suggestion_status
+    }
+
+    SensorReading {
+        int id
+        int vehicle_id
+        string sensor_type
+        decimal value
+        datetime timestamp
+        string source
+    }
+
+    GPSReading {
+        int id
+        int vehicle_id
+        decimal latitude
+        decimal longitude
+        decimal speed_kmh
+        decimal heading
+        datetime timestamp
+    }
+
+    DrivingPattern {
+        int id
+        int vehicle_id
+        datetime period_start
+        datetime period_end
+        decimal total_km
+        decimal driving_hours
+        decimal idle_hours
+        decimal avg_speed_kmh
+        decimal max_speed_kmh
+        int aggressive_events
+    }
+
+    MaintenanceTask {
+        int id
+        int vehicle_id
+        int assignee_id
+        int created_by_id
+        string title
+        string maintenance_type
+        date scheduled_date
+        string status
+        string priority
+        date completion_date
+        decimal estimated_cost
+        decimal actual_cost
+    }
+
+    MaintenanceTemplate {
+        int id
+        string name
+        string maintenance_type
+        int estimated_duration
+        json steps
+    }
+
+    MaintenanceDocument {
+        int id
+        int task_id
+        string file
+        string filename
+        int file_size
+        int uploaded_by_id
+    }
+
+    MaintenanceComment {
+        int id
+        int task_id
+        int user_id
+        text content
+        datetime created_at
+    }
+
+    WorkOrder {
+        int id
+        int task_id
+        int assignee_id
+        string status
+        date due_date
+    }
+
+    ComplianceRequirement {
+        int id
+        int vehicle_id
+        string requirement_type
+        string name
+        date expiration_date
+    }
+
+    Route {
+        int id
+        int vehicle_id
+        string origin
+        string destination
+        string optimization_priority
+        string status
+        int created_by_id
+        datetime created_at
+    }
+
+    RouteSuggestion {
+        int id
+        int route_id
+        int alternative_number
+        decimal distance_km
+        int estimated_time_min
+        decimal fuel_cost
+        text vehicle_condition_impact
+        bool recommended
+        bool selected
+    }
+
+    SparePart {
+        int id
+        string name
+        string part_number
+        string category
+        decimal unit_cost
+        int reorder_point
+        int current_stock
+        int created_by_id
+    }
+
+    StockMovement {
+        int id
+        int spare_part_id
+        string movement_type
+        int quantity
+        int maintenance_task_id
+        text notes
+        int created_by_id
+        datetime created_at
+    }
+
+    PartUsage {
+        int id
+        int maintenance_task_id
+        int spare_part_id
+        int quantity_used
+    }
+
+    Supplier {
+        int id
+        string name
+        string contact_name
+        string email
+        string phone
+        text address
+        text delivery_terms
+        decimal rating
+    }
+
+    SupplierPart {
+        int id
+        int supplier_id
+        int spare_part_id
+        decimal unit_price
+        int lead_time_days
+    }
+
+    DashboardLayout {
+        int id
+        int user_id
+        json layout
+        datetime created_at
+        datetime updated_at
+    }
+
+    AlertRule {
+        int id
+        string name
+        int value_int
+        bool enabled
+    }
+
+    AuditLog {
+        int id
+        int user_id
+        string action
+        string model_name
+        string object_id
+        string message
+        datetime created_at
+    }
+
+    Playbook {
+        int id
+        string alert_type
+        string name
+        json steps
+    }
+
+    Runbook {
+        int id
+        string alert_type
+        string action_type
+        json params
+    }
+```
+
+**Data model changes for Sprint 3:**
+
+- **SensorReading** (FR18): Per-vehicle sensor readings with type (temperature, vibration, pressure, oil_level, battery_voltage, tire_pressure), value, timestamp, and source (api, csv, manual).
+- **GPSReading** (FR19): Vehicle GPS positions with latitude, longitude, speed, heading, and timestamp.
+- **DrivingPattern** (FR19): Aggregated driving statistics per vehicle per period: total km, hours, speeds, aggressive events.
+- **Route / RouteSuggestion** (FR17): Route planning with origin/destination, optimization priority; each route has multiple suggestions with distance, time, fuel cost, and vehicle health impact.
+- **SparePart / StockMovement / PartUsage** (FR20): Spare parts inventory with stock tracking, movements (in/out/adjustment), and linking parts used in maintenance tasks.
+- **Supplier / SupplierPart** (FR26): Supplier contact/delivery info; links to spare parts with pricing and lead times for comparison.
+- **DashboardLayout** (FR28): Per-user JSON layout storing widget configuration (type, position, size) for customizable dashboards.
+
 ## 2. Brand Identity – FleetPredict Pro
 
 ### 2.1 Brand Name
