@@ -673,3 +673,153 @@ Primary keys and foreign keys are implied by the relationship lines (e.g. `user_
 - **Retrospectives:** [Retrospectives](https://github.com/JeronimoRestrepo48/FleetPredict/wiki/Retrospectives)
 
 </details>
+
+<details>
+<summary>Deliverable 3 - MVP</summary>
+
+## 2. Brand Identity – FleetPredict Pro
+
+### 2.1 Brand Name
+
+**FleetPredict Pro**
+
+A name that directly communicates the product's core purpose:
+- **Fleet** — vehicle fleet management
+- **Predict** — predictive maintenance powered by ML
+- **Pro** — professional-grade, enterprise-ready
+
+---
+
+### 2.2 Slogan
+
+> **"Predict. Protect. Perform."**
+
+Three words that capture the product lifecycle:
+1. **Predict** — anticipate failures before they happen using ML and telemetry data
+2. **Protect** — safeguard fleet assets, reduce downtime, ensure compliance
+3. **Perform** — optimize operations, reduce costs, maximize fleet availability
+
+---
+
+### 2.3 Color Palette
+
+The color palette is designed for a professional, data-driven platform. Each color has a specific semantic role in the UI.
+
+| Color | Hex | CSS Variable | Role |
+|-------|-----|-------------|------|
+| **Primary Blue** | `#0d6efd` | `--fp-primary` | Actions, links, brand identity, CTAs |
+| **Primary Dark** | `#0a58ca` | `--fp-primary-dark` | Hover states, emphasis, gradients |
+| **Dark Navy** | `#1a1d29` → `#2d3142` | `--fp-navbar` | Navbar gradient, authority, professionalism |
+| **Success Green** | `#198754` | `--fp-success` | Health OK, completed tasks, positive metrics |
+| **Warning Amber** | `#ffc107` | `--fp-warning` | Attention needed, expiring items, caution |
+| **Danger Red** | `#dc3545` | `--fp-danger` | Critical alerts, urgent issues, overdue |
+| **Info Cyan** | `#0dcaf0` | `--fp-info` | Informational alerts, secondary actions |
+| **Light Background** | `#f0f2f5` | `--fp-body-bg` | Page background, clean and modern |
+| **Dark Text** | `#212529` | `--fp-dark` | Primary text, headings, high contrast |
+| **Secondary Gray** | `#6c757d` | `--fp-secondary` | Labels, metadata, subtle text |
+| **Card Background** | `#ffffff` | — | Cards, modals, elevated surfaces |
+
+### Color psychology
+
+- **Blue** conveys trust, reliability, and technology — ideal for a data platform
+- **Dark navy** projects professionalism and authority
+- **Green/amber/red** provide intuitive traffic-light health indicators (FR6)
+- **Light gray background** reduces eye strain during extended use
+
+---
+
+### 2.4 Typography
+
+- **Primary font:** Inter (Google Fonts) — clean, modern, optimized for screens
+- **Weights used:** 400 (regular), 500 (medium), 600 (semibold), 700 (bold)
+- **Font stack:** `"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+
+---
+
+### 2.5 Logo
+
+### Current logo
+
+The current logo is a minimal SVG icon:
+- Blue gradient square (`#0d6efd` → `#0a58ca`) with rounded corners
+- White line chart (rising trend) — represents predictive analytics
+- White circle (data point) — represents a single data insight
+
+Located at: `dev/static/img/logo.svg`
+
+### AI prompt for logo generation
+
+Use this prompt in an AI image generator (Nano Banana, DALL-E, Midjourney, etc.):
+
+> **"Design a modern, minimal corporate logo for 'FleetPredict Pro', a predictive maintenance platform for vehicle fleets. The logo should feature an abstract icon combining a vehicle silhouette (truck or fleet symbol) with a rising predictive analytics line chart or pulse/wave, suggesting data-driven prediction. Use a gradient from #0d6efd (bright blue) to #0a58ca (deep blue) as the primary color. The icon should be clean, geometric, and work well at small sizes (favicon) and large (splash screen). White background, no text in the icon — the wordmark 'FleetPredict Pro' will be placed separately. Professional, tech-forward, trustworthy aesthetic. Flat vector style, suitable for SVG conversion."**
+
+### Logo variations needed
+
+| Variation | Use case |
+|-----------|----------|
+| Icon only (square) | Favicon, app icon, small badges |
+| Icon + wordmark (horizontal) | Navbar, PDF report headers |
+| Monochrome white | Dark backgrounds (navbar, emails) |
+| Monochrome dark | Light backgrounds (print, documents) |
+
+---
+
+### 2.6 Logo Placement in the Application
+
+The logo will appear in the following screens/interfaces:
+
+| Location | File | Description |
+|----------|------|-------------|
+| **Favicon** | `templates/base.html` line 9 | Browser tab icon via `<link rel="icon" href="static/img/logo.svg">` |
+| **Navbar brand** | `templates/base.html` line 22 | Logo icon (36×36px) + "FleetPredict Pro" text in the top navbar; visible on every page |
+| **Login page** | `templates/registration/login.html` | Logo centered above the login form as primary brand anchor |
+| **Register page** | `templates/registration/register.html` | Logo centered above the registration form |
+| **PDF report header** | `templates/reports/maintenance_report_vehicle.tex.j2` | Logo in the LaTeX header of per-vehicle PDF reports |
+| **Fleet PDF report** | `templates/reports/maintenance_report_fleet.tex.j2` | Logo in the LaTeX header of fleet-wide PDF reports |
+| **Dashboard** | `templates/dashboard/dashboard.html` | Optional: logo watermark or hero section accent |
+| **Password reset email** | `templates/registration/password_reset_email.html` | Logo in the email header for brand continuity |
+| **Admin panel** | `admin/` | Django admin site header can be customized to show the logo |
+| **Loading states** | `static/css/styles.css` | The spinner animation could incorporate the logo colors/shape |
+
+### Visibility summary
+
+```
+┌─────────────────────────────────────────────┐
+│  [LOGO] FleetPredict Pro   [Nav items...]   │  ← Every page (navbar)
+├─────────────────────────────────────────────┤
+│                                             │
+│          ┌──────────────┐                   │
+│          │    [LOGO]    │                   │  ← Login / Register
+│          │   Login form │                   │
+│          └──────────────┘                   │
+│                                             │
+├─────────────────────────────────────────────┤
+│  PDF Reports:                               │
+│  ┌─────────────────────────────────────┐    │
+│  │ [LOGO]  FleetPredict Pro            │    │  ← PDF header
+│  │ Vehicle Maintenance Report          │    │
+│  │ ─────────────────────────────────── │    │
+│  └─────────────────────────────────────┘    │
+│                                             │
+├─────────────────────────────────────────────┤
+│  Browser tab:  [🔷] FleetPredict Pro        │  ← Favicon
+└─────────────────────────────────────────────┘
+```
+
+---
+
+### 2.7 Brand Guidelines Summary
+
+| Element | Specification |
+|---------|---------------|
+| **Name** | FleetPredict Pro |
+| **Slogan** | "Predict. Protect. Perform." |
+| **Primary color** | #0d6efd (Blue) |
+| **Secondary color** | #0a58ca (Dark Blue) |
+| **Dark accent** | #1a1d29 → #2d3142 (Navy gradient) |
+| **Font** | Inter, 400/500/600/700 |
+| **Logo style** | Minimal, geometric, gradient blue, flat vector |
+| **Tone** | Professional, data-driven, trustworthy |
+| **Target audience** | Fleet managers, mechanics, transport companies |
+
+</details>
