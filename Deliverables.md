@@ -1414,4 +1414,8 @@ The logo will appear in the following screens/interfaces:
 | **Tone** | Professional, data-driven, trustworthy |
 | **Target audience** | Fleet managers, mechanics, transport companies |
 
+### 2.8 Logo
+
+<img width="1408" height="768" alt="Gemini_Generated_Image_tlkxmdtlkxmdtlkx" src="https://github.com/user-attachments/assets/10919436-5492-49fe-bb5c-4c32f92f29b7" />
+
 </details>
