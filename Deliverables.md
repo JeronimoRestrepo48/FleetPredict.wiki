@@ -699,84 +699,8 @@ Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route
 | Maps / tiles | OpenStreetMap via Leaflet.js | 1.9 (CDN) |
 | Charts | Chart.js | 4.x (CDN) |
 
-**Deployment diagram (Mermaid code):**
+**Deployment diagram:**
 
-```mermaid
-flowchart LR
-    subgraph clients [Client devices]
-        subgraph pc [Client - PC]
-            EnvPC["Windows, macOS"]
-            BrowserPC["Browser"]
-            EnvPC --> BrowserPC
-        end
-        subgraph mobile [Client - Mobile]
-            EnvMob["Android, iOS"]
-            BrowserMob["Browser"]
-            EnvMob --> BrowserMob
-        end
-    end
-
-    subgraph cloud [Cloud Server - GCP / AWS / Azure / Render]
-        subgraph execenv [Execution environment - Linux]
-            subgraph os [Operating system]
-                Python["Python 3.10+"]
-                Pip["pip"]
-                Git["git"]
-            end
-            subgraph projectlibs [Dependencies]
-                Django["Django 5.x"]
-                Pillow["Pillow"]
-                Channels["channels"]
-                Daphne["Daphne"]
-                Jinja2["Jinja2"]
-                Sklearn["scikit-learn"]
-                Joblib["joblib"]
-            end
-            subgraph fleetpredict [FleetPredict Django project]
-                Reqs["requirements.txt"]
-                AppUsers["apps.users"]
-                AppVehicles["apps.vehicles"]
-                AppMaint["apps.maintenance"]
-                AppDashboard["apps.dashboard"]
-                AppReports["apps.reports"]
-                AppRoutes["apps.routes"]
-                AppInventory["apps.inventory"]
-                Reqs --> projectlibs
-            end
-        end
-        subgraph database [Database - PostgreSQL]
-            TblUser["User"]
-            TblVehicle["Vehicle"]
-            TblTask["MaintenanceTask"]
-            TblAlert["VehicleAlert"]
-            TblSensor["SensorReading"]
-            TblGPS["GPSReading"]
-            TblRoute["Route"]
-            TblSparePart["SparePart"]
-            TblSupplier["Supplier"]
-            TblDashLayout["DashboardLayout"]
-        end
-    end
-
-    subgraph external [External services]
-        LB["Load Balancer\nHTTPS / WSS"]
-        Bootstrap["Bootstrap CDN"]
-        Redis["Managed Redis\nChannel layers"]
-        OSMTiles["OpenStreetMap\nTile Server"]
-        ChartJS["Chart.js CDN"]
-    end
-
-    BrowserPC -->|HTTP| LB
-    BrowserMob -->|HTTP| LB
-    LB -->|HTTPS WSS| Django
-    Django --> database
-    Django -->|HTTP| Bootstrap
-    Django --> Redis
-    BrowserPC -->|GET tiles| OSMTiles
-    BrowserMob -->|GET tiles| OSMTiles
-    BrowserPC -->|GET| ChartJS
-    BrowserMob -->|GET| ChartJS
-```
 
 **Data flow summary:**
 
@@ -790,133 +714,6 @@ flowchart LR
 
 Updated to include Sprint 3 apps and requirements.
 
-```mermaid
-flowchart LR
-    subgraph reqs [Requirements]
-        direction TB
-        subgraph req_users [users]
-            R1(("FR1\nRole-based access"))
-            R21(("FR21\nUser profile"))
-        end
-        subgraph req_vehicles [vehicles]
-            R2(("FR2\nVehicle registry"))
-            R6(("FR6\nHealth indicators"))
-            R7(("FR7\nNotifications"))
-            R8(("FR8\nAlert config"))
-            R9(("FR9\nFailure prediction"))
-            R18(("FR18\nSensor data"))
-            R19(("FR19\nGPS data"))
-        end
-        subgraph req_maint [maintenance]
-            R4(("FR4\nMaintenance mgmt"))
-            R5(("FR5\nMaint history"))
-        end
-        subgraph req_dash [dashboard]
-            R3(("FR3\nDashboard"))
-            R28(("FR28\nDash customization"))
-        end
-        subgraph req_routes [routes]
-            R17(("FR17\nRoute optimizer"))
-        end
-        subgraph req_inventory [inventory]
-            R20(("FR20\nSpare parts"))
-            R26(("FR26\nSuppliers"))
-        end
-    end
-
-    subgraph config [Project config]
-        direction TB
-        Settings["settings.py"]
-        URLs["urls.py"]
-        ASGI["asgi.py"]
-        ContextProc["context_processors"]
-    end
-
-    subgraph apps [Django apps]
-        direction TB
-        subgraph auth [apps.users]
-            UserModels["User, UserProfile"]
-            UserViews["views"]
-            UserForms["forms"]
-        end
-        subgraph fleet [apps.vehicles]
-            VehicleModels["Vehicle, Alert, Telemetry\nSensorReading, GPSReading\nDrivingPattern"]
-            VehicleViews["views"]
-            VehicleML["ml predictor"]
-            VehicleConsumers["WebSocket"]
-        end
-        subgraph maint [apps.maintenance]
-            MaintModels["Task, Template, WorkOrder"]
-            MaintViews["views"]
-        end
-        subgraph dash [apps.dashboard]
-            DashModels["AlertRule, AuditLog\nDashboardLayout"]
-            DashViews["views"]
-        end
-        subgraph rep [apps.reports]
-            ReportViews["views"]
-            PDFUtils["LaTeX + Jinja2"]
-        end
-        subgraph routes [apps.routes]
-            RouteModels["Route, RouteSuggestion"]
-            RouteViews["views"]
-            RouteOptimizer["optimizer"]
-        end
-        subgraph inv [apps.inventory]
-            InvModels["SparePart, StockMovement\nPartUsage, Supplier\nSupplierPart"]
-            InvViews["views"]
-        end
-    end
-
-    subgraph external [External]
-        direction TB
-        DjangoAuth["Django Auth"]
-        ChannelsLib["channels"]
-        SklearnLib["scikit-learn"]
-        LeafletLib["Leaflet.js"]
-        ChartJSLib["Chart.js"]
-    end
-
-    config --> auth
-    config --> fleet
-    config --> maint
-    config --> dash
-    config --> rep
-    config --> routes
-    config --> inv
-    auth --> fleet
-    auth --> maint
-    auth --> dash
-    auth --> rep
-    fleet --> maint
-    fleet --> dash
-    fleet --> routes
-    maint --> rep
-    maint --> inv
-    dash --> rep
-    DjangoAuth --> auth
-    ChannelsLib --> fleet
-    SklearnLib --> fleet
-    LeafletLib --> fleet
-    ChartJSLib --> fleet
-
-    R1 -.-> auth
-    R21 -.-> auth
-    R2 -.-> fleet
-    R6 -.-> fleet
-    R7 -.-> fleet
-    R8 -.-> fleet
-    R9 -.-> fleet
-    R18 -.-> fleet
-    R19 -.-> fleet
-    R4 -.-> maint
-    R5 -.-> maint
-    R3 -.-> dash
-    R28 -.-> dash
-    R17 -.-> routes
-    R20 -.-> inv
-    R26 -.-> inv
-```
 
 **Requirement–component mapping (updated):**
 
@@ -957,6 +754,8 @@ flowchart LR
 ### 1.3 Data Model (Updated)
 
 Updated entity-relationship diagram including all Sprint 3 entities.
+
+<img width="10482" height="4485" alt="mermaid-diagram-2026-04-13-141651" src="https://github.com/user-attachments/assets/05b709d5-b5a6-4b93-8b35-22ae9efbf122" />
 
 ```mermaid
 erDiagram
@@ -1258,6 +1057,8 @@ erDiagram
         json params
     }
 ```
+
+**Link:** https://acortar.link/kTJGeL
 
 **Data model changes for Sprint 3:**
 
