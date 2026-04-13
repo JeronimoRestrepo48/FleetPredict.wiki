@@ -1218,6 +1218,8 @@ The logo will appear in the following screens/interfaces:
 
 <img width="1408" height="500" alt="Gemini_Generated_Image_tlkxmdtlkxmdtlkx" src="https://github.com/user-attachments/assets/10919436-5492-49fe-bb5c-4c32f92f29b7" />
 
+**Link:** https://eafit-my.sharepoint.com/:i:/g/personal/jrestrepoa_eafit_edu_co/IQAr7v4EAJJURpovJqfE_BM8AalJkCJ0VcUGWF1qnUeUybw?e=Vjw3Qx
+
 
 # 3. Video Script (Sprint 3)
 
