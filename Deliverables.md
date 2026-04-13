@@ -1218,4 +1218,99 @@ The logo will appear in the following screens/interfaces:
 
 <img width="1408" height="500" alt="Gemini_Generated_Image_tlkxmdtlkxmdtlkx" src="https://github.com/user-attachments/assets/10919436-5492-49fe-bb5c-4c32f92f29b7" />
 
+
+# 3. Video Script (Sprint 3)
+
+Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requirements and the course format.
+
+## Team on camera
+
+- **Samuel** — Pitch only (opening)
+- **Jeronimo**
+- **Valentina**
+- **Juan Esteban**
+
+## Total duration target
+
+- **04:40** (within 04:00–05:00)
+
+---
+
+## 1) Pitch (Samuel only) — 00:00 to 01:00
+
+**Samuel (on camera + app landing/login in background):**
+
+> Hi — we are the FleetPredict Pro team.  
+> Our project tackles a real problem: fleets lose time and money to unexpected breakdowns, poor route planning, and weak spare-parts control.  
+> With FleetPredict Pro we aim to stay ahead of those risks using sensor data, GPS, and maintenance history.  
+> In Sprint 3 we took the MVP further with six key capabilities: intelligent route optimization, sensor integration, GPS and driving analytics, spare-parts inventory, supplier management, and dashboard customization.  
+> Our goal is clear: cut unplanned downtime, improve operational decisions, and deliver a professional product experience — in both the UI and our reports.
+
+---
+
+## 2) Brief explanation of addressed requirements — 01:00 to 02:00
+
+**Jeronimo (screen share: architecture / README):**
+
+> In this sprint we delivered six functional requirements: FR17, FR18, FR19, FR20, FR26, and FR28.  
+> **FR17** is an intelligent route optimizer with suggestions and route selection.  
+> **FR18** integrates sensor data for per-vehicle monitoring and analytics.  
+> **FR19** adds GPS and driving-pattern data for map visualization and mileage analysis.  
+> **FR20** covers spare-parts inventory with stock levels, movements, and low-stock alerts.  
+> **FR26** adds supplier management and comparison to support purchasing decisions.  
+> **FR28** lets users customize the dashboard with widgets and a configurable layout.
+
+**Valentina (block closing):**
+
+> All of this sits in one web platform, with a consistent FleetPredict Pro brand identity and formal corporate-style PDF reports.
+
+---
+
+## 3) Evidence of compliance with planned iteration requirements — 02:00 to 03:00
+
+**Juan Esteban (live demo, module by module):**
+
+> Here is direct evidence in the running application:
+>
+> 1. **Routes (FR17):** open Route Planner, generate suggestions, and select a route.  
+> 2. **Sensors (FR18):** vehicle sensor dashboard, data entry/upload, and indicator views.  
+> 3. **GPS & driving (FR19):** GPS map view and driving / mileage analysis.  
+> 4. **Inventory (FR20):** spare-parts list, stock adjustment, and low-stock view.  
+> 5. **Suppliers (FR26):** supplier CRUD and comparison for procurement.  
+> 6. **Customizable dashboard (FR28):** customize screen and saving the layout.
+
+**Jeronimo (brief technical evidence):**
+
+> We also validated quality with health checks and expanded end-to-end tests, including navigation and core Sprint 3 flows — all passing.
+
+---
+
+## 4) Evidence of Product Owner / potential users' perception — 03:00 to 04:00
+
+**Valentina (voice + on-screen notes or quotes):**
+
+> As evidence from our Product Owner and potential users, we highlight four themes:
+>
+> - **Perceived value:** they stress the benefit of anticipating failures and prioritizing maintenance.  
+> - **Usability:** they find module navigation (routes, maintenance, inventory) clear and professional.  
+> - **Visual trust:** unified branding (logo, palette, formal PDF reports) strengthens credibility.  
+> - **Operational adoption:** inventory + suppliers + a configurable dashboard reduces friction in day-to-day decisions.
+
+**Samuel (short closing for this block):**
+
+> With this feedback, the sprint is validated functionally and shows strong business acceptance for the next iterations.
+
+---
+
+## Closing (optional buffer) — 04:00 to 04:40
+
+**Juan Esteban:**
+
+> In summary, Sprint 3 solidifies FleetPredict Pro as a robust, scalable MVP focused on real fleet operations impact.
+
+**All four on camera (5–8 seconds):**
+
+> Thank you.
+
+
 </details>
