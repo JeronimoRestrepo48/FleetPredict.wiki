@@ -699,8 +699,7 @@ Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route
 | Maps / tiles | OpenStreetMap via Leaflet.js | 1.9 (CDN) |
 | Charts | Chart.js | 4.x (CDN) |
 
-**Deployment diagram:**
-
+**Deployment diagram:** https://acortar.link/0m8tLs
 
 **Data flow summary:**
 
