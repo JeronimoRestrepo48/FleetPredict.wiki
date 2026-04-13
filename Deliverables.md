@@ -713,7 +713,7 @@ Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route
 
 Updated to include Sprint 3 apps and requirements.
 
-**Link:** https://acortar.link/OIONKD
+**Component Diagram:** https://acortar.link/OIONKD
 
 **Requirement–component mapping (updated):**
 
