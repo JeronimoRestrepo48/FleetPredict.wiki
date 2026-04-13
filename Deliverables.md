@@ -755,7 +755,7 @@ Updated to include Sprint 3 apps and requirements.
 
 Updated entity-relationship diagram including all Sprint 3 entities.
 
-<img width="10482" height="4485" alt="mermaid-diagram-2026-04-13-141651" src="https://github.com/user-attachments/assets/05b709d5-b5a6-4b93-8b35-22ae9efbf122" />
+<img width="10482" height="4485" alt="mermaid-diagram-2026-04-13-141651" src="https://github.com/user-attachments/assets/80e61811-0744-412c-b639-e69a4d3a333d" />
 
 ```mermaid
 erDiagram
