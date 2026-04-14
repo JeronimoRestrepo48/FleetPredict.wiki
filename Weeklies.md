@@ -77,7 +77,7 @@
 | **Juan Esteban** | Analyzed the impact of new rules on maintenance, compliance, and work orders (existing models and views); reviewed dashboard queries to ensure they remain efficient with configurable windows | No critical issues; coordination required to avoid duplicating logic across pattern services, dashboard, and future alert jobs | Design/implement services that derive alerts from work orders using the new rules; help with regression tests around maintenance/compliance |
 | **Samuel** | Kept Weeklies and documentation aligned with Sprint 3 changes (Windows scripts, new alert rules); reviewed `03-Repository` to ensure cross-platform run instructions are clear | None; waiting to incorporate any Deliverable 2 feedback related to run documentation | Update Wiki and project-management docs with the new alert rules section (compliance/WO) and the Windows/Linux startup flow |
 
-# Weeklie 9 (Sprint 3 – Core features: routes, telemetry, inventory, dashboard)
+# Weeklie 9 - March 19
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -86,7 +86,7 @@
 | **Juan Esteban** | Backend support for inventory CRUD, stock adjust, low-stock and reorder views; supplier comparison logic; seed data checks for demo vehicles | None | Regression tests on maintenance + inventory cross-links; help validate CSV flows |
 | **Samuel** | Updated `dev/README.md` with Sprint 3 routes table; Weeklies sync; wiki outline for Sprint 3 folder | None | Draft Sprint 3 architecture wiki section; coordinate video storyboard with team |
 
-# Weeklie 10 (Sprint 3 – Brand, reports, quality, and repo hygiene)
+# Weeklie 10 - March 26
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -95,7 +95,7 @@
 | **Juan Esteban** | Unit tests green; helped E2E login user (`create_e2e_user`); verified inventory and routes URLs in test runs | None | Demo script walkthrough; backup DB or seed for video |
 | **Samuel** | `scripts/README.md`; `.gitignore` cleanup (`playwright-report/`, `media/models/`); untracked generated ML artifacts from Git index | None | Publish Week 10–11 to wiki; ensure README links to `scripts/README.md` |
 
-# Weeklie 11 (Sprint 3 – Video, wiki closure, retrospective, handoff)
+# Weeklie 11 - April 9
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
