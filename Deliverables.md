@@ -1253,7 +1253,7 @@ Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requir
 
 ## 2) Brief explanation of addressed requirements — 01:00 to 02:00
 
-**Jeronimo (screen share: architecture / README):**
+**Juan Esteban (screen share: architecture / README):**
 
 > In this sprint we delivered six functional requirements: FR17, FR18, FR19, FR20, FR26, and FR28.  
 > **FR17** is an intelligent route optimizer with suggestions and route selection.  
@@ -1271,7 +1271,7 @@ Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requir
 
 ## 3) Evidence of compliance with planned iteration requirements — 02:00 to 03:00
 
-**Juan Esteban (live demo, module by module):**
+**Jeronimo (live demo, module by module):**
 
 > Here is direct evidence in the running application:
 >
