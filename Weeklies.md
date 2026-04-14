@@ -68,7 +68,7 @@
 | **Juan Esteban** | Tests and demo evidence steps; Environment validation for reports and predictions | None | Video evidence segment; Repository checklist verification (commits, README); Sprint 3 prep |
 | **Samuel** | Consolidated Sprint 2 docs for Wiki; Repository checklist and project management templates | None | Publish Wiki entry from Sprint 2 markdown; Retrospective notes; Update Weeklies and wiki index |
 
-## Weeklie 8 - March 12
+# Weeklie 8 - March 12
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -76,3 +76,30 @@
 | **Valentina** | Reviewed visual consistency of the “Alert rules” page and navigation to “Telemetry thresholds”; validated that the new rule descriptions are understandable from a UX perspective | Ensure copy stays consistent across English labels and the rest of the dashboard | Iterate on copy/microcopy for the new rules and support any visual tweaks once work-order alerts are wired |
 | **Juan Esteban** | Analyzed the impact of new rules on maintenance, compliance, and work orders (existing models and views); reviewed dashboard queries to ensure they remain efficient with configurable windows | No critical issues; coordination required to avoid duplicating logic across pattern services, dashboard, and future alert jobs | Design/implement services that derive alerts from work orders using the new rules; help with regression tests around maintenance/compliance |
 | **Samuel** | Kept Weeklies and documentation aligned with Sprint 3 changes (Windows scripts, new alert rules); reviewed `03-Repository` to ensure cross-platform run instructions are clear | None; waiting to incorporate any Deliverable 2 feedback related to run documentation | Update Wiki and project-management docs with the new alert rules section (compliance/WO) and the Windows/Linux startup flow |
+
+# Weeklie 9 (Sprint 3 – Core features: routes, telemetry, inventory, dashboard)
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Implemented `apps.routes` (route planner, suggestions, history); extended `apps.vehicles` with sensor dashboards, CSV import/export, GPS map (Leaflet), driving analysis, mileage report; added `apps.inventory` (spare parts, stock movements, suppliers, reorder, CSV export); `DashboardLayout` model and customize/reset views | Coordinate URL namespaces and nav links across new apps; Leaflet/OSM tile usage in dev | Wire dashboard widgets to saved layouts; PDF/report context for new KPIs if needed; tests for new views |
+| **Valentina** | Templates and Bootstrap styling for routes planner, inventory lists/detail, supplier screens; consistent navbar entries (Fleet → Route planner; Maintenance → Spare parts, Suppliers); vehicle detail buttons for Sensors, GPS, Driving, Mileage | Long forms on planner/inventory — keep mobile-friendly | Polish Sprint 3 screens; accessibility pass; support brand colors on new cards |
+| **Juan Esteban** | Backend support for inventory CRUD, stock adjust, low-stock and reorder views; supplier comparison logic; seed data checks for demo vehicles | None | Regression tests on maintenance + inventory cross-links; help validate CSV flows |
+| **Samuel** | Updated `dev/README.md` with Sprint 3 routes table; Weeklies sync; wiki outline for Sprint 3 folder | None | Draft Sprint 3 architecture wiki section; coordinate video storyboard with team |
+
+# Weeklie 10 (Sprint 3 – Brand, reports, quality, and repo hygiene)
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Corporate-style LaTeX PDF templates (letterhead, logo, colored status); `pdf_utils` logo copy into temp build dir; fixed static serving for Daphne/ASGI (`staticfiles_urlpatterns`); `STATIC_URL`/`MEDIA_URL` leading slashes; `favicon.ico` from logo; moved `start_all.*` to `dev/scripts/` with path fixes and HTTP readiness (2xx/3xx); expanded Playwright E2E (auth, navigation, Sprint 3 routes) | Playwright browser install on some OS needs `npx playwright install` without sudo | Final smoke tests; any last-minute bugfix before demo |
+| **Valentina** | Login/register and base template logo placement; `.fp-logo` CSS; consistency with `02-Brand-Identity.md` | Favicon cache in browsers | Visual QA on Windows and Linux; support video B-roll |
+| **Juan Esteban** | Unit tests green; helped E2E login user (`create_e2e_user`); verified inventory and routes URLs in test runs | None | Demo script walkthrough; backup DB or seed for video |
+| **Samuel** | `scripts/README.md`; `.gitignore` cleanup (`playwright-report/`, `media/models/`); untracked generated ML artifacts from Git index | None | Publish Week 10–11 to wiki; ensure README links to `scripts/README.md` |
+
+# Weeklie 11 (Sprint 3 – Video, wiki closure, retrospective, handoff)
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Technical demo segments (routes, sensors, GPS, inventory, dashboard customize); screen capture checklist; supported English video script | None | Post-mortem notes; archive branch or tag for Sprint 3 release |
+| **Valentina** | Perception/stakeholder segment; UI evidence in recording; accessibility statement for wiki if needed | None | Update wiki with screenshots from video if allowed |
+| **Juan Esteban** | Evidence walkthrough in video; repository checklist (commits, README, tests) | None | Document known limitations and future work for next iteration |
+| **Samuel** | Published Weeklies through Week 11; wiki index for Sprint 3 + video link; consolidated retrospective bullets | None | Close Weeklies for the term; hand documentation to PO |
