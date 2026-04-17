@@ -1224,6 +1224,8 @@ The logo will appear in the following screens/interfaces:
 
 # 3. Video Script (Sprint 3)
 
+> **Link:** https://youtu.be/YtcuRLSrgVc
+
 Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requirements and the course format.
 
 ## Team on camera
