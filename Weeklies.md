@@ -68,7 +68,7 @@
 | **Juan Esteban** | Tests and demo evidence steps; Environment validation for reports and predictions | None | Video evidence segment; Repository checklist verification (commits, README); Sprint 3 prep |
 | **Samuel** | Consolidated Sprint 2 docs for Wiki; Repository checklist and project management templates | None | Publish Wiki entry from Sprint 2 markdown; Retrospective notes; Update Weeklies and wiki index |
 
-# Weeklie 8 - March 12
+# Weekly 8 - March 12
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -77,7 +77,7 @@
 | **Juan Esteban** | Analyzed the impact of new rules on maintenance, compliance, and work orders (existing models and views); reviewed dashboard queries to ensure they remain efficient with configurable windows | No critical issues; coordination required to avoid duplicating logic across pattern services, dashboard, and future alert jobs | Design/implement services that derive alerts from work orders using the new rules; help with regression tests around maintenance/compliance |
 | **Samuel** | Kept Weeklies and documentation aligned with Sprint 3 changes (Windows scripts, new alert rules); reviewed `03-Repository` to ensure cross-platform run instructions are clear | None; waiting to incorporate any Deliverable 2 feedback related to run documentation | Update Wiki and project-management docs with the new alert rules section (compliance/WO) and the Windows/Linux startup flow |
 
-# Weeklie 9 - March 19
+# Weekly 9 - March 19
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -86,7 +86,7 @@
 | **Juan Esteban** | Backend support for inventory CRUD, stock adjust, low-stock and reorder views; supplier comparison logic; seed data checks for demo vehicles | None | Regression tests on maintenance + inventory cross-links; help validate CSV flows |
 | **Samuel** | Updated `dev/README.md` with Sprint 3 routes table; Weeklies sync; wiki outline for Sprint 3 folder | None | Draft Sprint 3 architecture wiki section; coordinate video storyboard with team |
 
-# Weeklie 10 - March 26
+# Weekly 10 - March 26
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -95,7 +95,7 @@
 | **Juan Esteban** | Unit tests green; helped E2E login user (`create_e2e_user`); verified inventory and routes URLs in test runs | None | Demo script walkthrough; backup DB or seed for video |
 | **Samuel** | `scripts/README.md`; `.gitignore` cleanup (`playwright-report/`, `media/models/`); untracked generated ML artifacts from Git index | None | Publish Week 10–11 to wiki; ensure README links to `scripts/README.md` |
 
-# Weeklie 11 - April 9
+# Weekly 11 - April 9
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
@@ -103,3 +103,13 @@
 | **Valentina** | Perception/stakeholder segment; UI evidence in recording; accessibility statement for wiki if needed | None | Update wiki with screenshots from video if allowed |
 | **Juan Esteban** | Evidence walkthrough in video; repository checklist (commits, README, tests) | None | Document known limitations and future work for next iteration |
 | **Samuel** | Published Weeklies through Week 11; wiki index for Sprint 3 + video link; consolidated retrospective bullets | None | Close Weeklies for the term; hand documentation to PO |
+
+
+## Weekly 12 - April 16
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Implemented Sprint 3 hardening plan: FR19 telemetry consistency improvements, security/authorization tightening, health endpoints, CI baseline, and UX enhancements from evaluation feedback | Local Playwright environment showed instability in one run; required fallback verification with Django tests/checks | Final smoke pass, fix any remaining UX pain points, and prepare handoff notes |
+| **Valentina** | Reviewed usability principles and coordinated UI/UX improvements (clearer navigation cues, error prevention/recovery visibility, help center content and guidance flows) | Need stronger evidence clips for “control/freedom”, “error prevention”, and “help/documentation” in final demo | Capture UI evidence (screenshots/video snippets) mapped to each usability principle |
+| **Juan Esteban** | Validated functional behavior after hardening (routes/inventory permissions, FR19 data views, stock update behavior, dashboard access) and supported regression checks | No blocking functional issues; some improvements depend on stable E2E environment | Assist with final verification matrix and known-limitations section |
+| **Samuel** | Updated weekly/reporting artifacts and synchronized deliverable documentation; supported closure messaging and retrospective inputs | None | Consolidate Week 12 + retrospective D3 and ensure consistency across docs/wiki |
