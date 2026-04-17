@@ -104,8 +104,7 @@
 | **Juan Esteban** | Evidence walkthrough in video; repository checklist (commits, README, tests) | None | Document known limitations and future work for next iteration |
 | **Samuel** | Published Weeklies through Week 11; wiki index for Sprint 3 + video link; consolidated retrospective bullets | None | Close Weeklies for the term; hand documentation to PO |
 
-
-## Weekly 12 - April 16
+# Weekly 12 - April 16
 
 | Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
 |--------|---------------------------|----------------------|----------------------|
