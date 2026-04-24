@@ -60,3 +60,32 @@
 - **Ignoring the repository checklist:** Not verifying commits per member, requirements.txt, and README before submitting can cost points; use 03-Repository.md as a checklist.
 - **PK/FK/UK attributes in Mermaid erDiagram:** In entity blocks use only `type name`; relationships already define links; avoid suffixes that break the parser on GitHub.
 
+# Retrospective — Deliverable 3 (D3)
+
+## Continue (good practices)
+
+- **Feature + evidence pairing:** Building each FR together with visible demo evidence (route planner, sensors, GPS/driving, inventory, suppliers, customizable dashboard) made validation easier.
+- **Documentation-first delivery:** Keeping `Sprint 3/` organized (architecture, brand identity, video script) reduced last-minute confusion during submission.
+- **Iterative quality checks:** Running `manage.py check`, unit tests, and E2E in cycles helped catch regressions early.
+- **Cross-role collaboration:** Technical implementation, UX polish, and documentation progressed in parallel, improving throughput.
+- **Fast incident recovery:** After accidental rollback/undo scenarios, recovery was possible thanks to clear file structure and incremental reconstruction.
+
+---
+
+## Start (improvements)
+
+- **Usability criteria traceability:** Maintain a table mapping Nielsen-style usability principles to concrete UI evidence (screen/path + expected behavior) from the beginning of each sprint.
+- **Stable E2E profile per environment:** Define one deterministic local/CI E2E profile (browser install, seed data, env vars) and add troubleshooting notes in the repo.
+- **Single source for “demo data”:** Keep telemetry, GPS, and driving examples aligned through one pipeline to avoid empty views during demos.
+- **Submission checklist automation:** Add a pre-submit checklist script (tests, docs existence, links sanity) to reduce manual misses.
+- **Risk register per sprint:** Track blockers (infra, dependency, documentation, video) with owner and mitigation actions weekly.
+
+---
+
+## Stop (bottlenecks)
+
+- **Relying on “not shown in video” assumptions:** If a capability is not explicitly visible, evaluators score it as missing. Do not leave core UX principles implied.
+- **Leaving UX evidence to the end:** Usability proof should be captured while features are implemented, not only at final recording time.
+- **Using disconnected demo data flows:** Separate mock/seeding paths can create inconsistent behavior between screens.
+- **Large end-of-sprint integration jumps:** Merging many cross-module changes at once increases regression/debugging time.
+- **Documentation lag behind implementation:** Avoid waiting until closure week to align Weeklies/Wiki/retrospective content.
