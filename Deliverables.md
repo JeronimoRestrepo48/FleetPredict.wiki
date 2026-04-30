@@ -701,6 +701,8 @@ Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route
 
 **Deployment diagram:** https://acortar.link/0m8tLs
 
+<img width="1782" height="930" alt="Captura desde 2026-04-29 21-48-38" src="https://github.com/user-attachments/assets/2e4bc393-fa24-4738-8412-793a3b8b0c8f" />
+
 **Data flow summary:**
 
 - **Client → Backend:** HTTPS GET/POST (pages, forms, CRUD for vehicles, maintenance, inventory, routes, sensors). WSS for telemetry. CSV file uploads for sensor data (FR18) and inventory.
