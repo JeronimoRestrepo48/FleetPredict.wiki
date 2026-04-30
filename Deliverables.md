@@ -774,6 +774,9 @@ erDiagram
     User ||--o{ Route : "created_by"
     User ||--o{ SparePart : "created_by"
     User ||--o{ StockMovement : "created_by"
+    User ||--o{ SupplierReview : "created_by"
+    User ||--o{ ReportSchedule : "created_by"
+    User ||--o{ ExportJob : "requested_by"
 
     VehicleType ||--o{ Vehicle : "vehicle_type"
     Vehicle ||--o{ VehicleTelemetry : "telemetry"
@@ -796,6 +799,7 @@ erDiagram
     SparePart ||--o{ PartUsage : "usages"
     SparePart ||--o{ SupplierPart : "supplier_links"
     Supplier ||--o{ SupplierPart : "supplied_parts"
+    Supplier ||--o{ SupplierReview : "reviews"
 
     User {
         int id
@@ -856,9 +860,17 @@ erDiagram
         text message
         decimal confidence
         string timeframe_text
+        text criticality_reason
+        int severity_overridden_by_id
+        text severity_override_reason
+        datetime severity_overridden_at
         datetime created_at
         datetime read_at
         string suggestion_status
+        date suggestion_scheduled_date
+        string suggestion_priority
+        text suggestion_dismiss_reason
+        datetime suggestion_handled_at
     }
 
     SensorReading {
@@ -1012,6 +1024,15 @@ erDiagram
         decimal rating
     }
 
+    SupplierReview {
+        int id
+        int supplier_id
+        int created_by_id
+        int rating
+        text comment
+        datetime created_at
+    }
+
     SupplierPart {
         int id
         int supplier_id
@@ -1033,6 +1054,20 @@ erDiagram
         string name
         int value_int
         bool enabled
+        datetime created_at
+        datetime updated_at
+    }
+
+    AlertThreshold {
+        int id
+        string attribute
+        string operator
+        float value_float
+        string severity
+        string description
+        bool enabled
+        datetime created_at
+        datetime updated_at
     }
 
     AuditLog {
@@ -1042,7 +1077,37 @@ erDiagram
         string model_name
         string object_id
         string message
+        json old_values
+        json new_values
+        json metadata
+        string ip_address
         datetime created_at
+    }
+
+    ReportSchedule {
+        int id
+        string name
+        string report_type
+        json filters
+        string frequency
+        string recipients
+        bool enabled
+        int created_by_id
+        datetime created_at
+        datetime updated_at
+    }
+
+    ExportJob {
+        int id
+        int requested_by_id
+        string dataset
+        string export_format
+        json filters
+        string status
+        int row_count
+        string filename
+        datetime created_at
+        datetime expires_at
     }
 
     Playbook {
