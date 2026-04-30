@@ -701,7 +701,7 @@ Updated to include Sprint 3 features: sensor data (FR18), GPS/maps (FR19), route
 
 **Deployment diagram:** https://acortar.link/0m8tLs
 
-<img width="1782" height="700" alt="Captura desde 2026-04-29 21-48-38" src="https://github.com/user-attachments/assets/2e4bc393-fa24-4738-8412-793a3b8b0c8f" />
+<img width="1782" height="500" alt="Captura desde 2026-04-29 21-48-38" src="https://github.com/user-attachments/assets/2e4bc393-fa24-4738-8412-793a3b8b0c8f" />
 
 **Data flow summary:**
 
@@ -1061,7 +1061,7 @@ erDiagram
 ```
 
 **Link:** https://acortar.link/kTJGeL
-<img width="10482" height="700" alt="mermaid-diagram-2026-04-29-215321" src="https://github.com/user-attachments/assets/67175679-0981-407b-bf44-2aa517835c61" />
+<img width="10482" height="400" alt="mermaid-diagram-2026-04-29-215321" src="https://github.com/user-attachments/assets/67175679-0981-407b-bf44-2aa517835c61" />
 
 
 **Data model changes for Sprint 3:**
