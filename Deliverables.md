@@ -1393,14 +1393,6 @@ Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requir
 
 <details>
 <summary>Deliverable 4 - MVP + Documentation</summary>
-# ST0251 · 2026-1 — Deliverable 4 (Wiki) — FleetPredict Pro · Sprint 4
-
-**Course:** ST0251 — Integrator Project I  
-**Product:** FleetPredict Pro — predictive fleet maintenance  
-**Iteration:** Sprint 4  
-**Format:** Single Wiki-ready document (aligned with course Deliverable 4 template).
-
----
 
 ## 1. Project requirements
 
