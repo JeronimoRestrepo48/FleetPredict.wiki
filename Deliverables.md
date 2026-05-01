@@ -1390,3 +1390,170 @@ Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requir
 
 
 </details>
+
+<details>
+<summary>Deliverable 4 - MVP + Documentation</summary>
+# ST0251 · 2026-1 — Deliverable 4 (Wiki) — FleetPredict Pro · Sprint 4
+
+**Course:** ST0251 — Integrator Project I  
+**Product:** FleetPredict Pro — predictive fleet maintenance  
+**Iteration:** Sprint 4  
+**Format:** Single Wiki-ready document (aligned with course Deliverable 4 template).
+
+---
+
+## 1. Project requirements
+
+*List all functional requirements from Deliverable 1 and indicate which were developed and which were not. If new requirements were defined during development, add them to this table. If a requirement was developed, indicate the sprint in which it was implemented (use “Sprint 4” for major enhancements when the same FR was extended across sprints).*
+
+| Requirement identifier | Requirement description | Developed (Yes / No) | Sprint |
+|------------------------|-------------------------|----------------------|--------|
+| FR1 | Role-based access control: authenticate users, assign roles (Administrator, Fleet Manager, Mechanic, Driver), restrict features and data by role | Yes | Sprint 1 |
+| FR2 | Vehicle registry: CRUD and list for fleet vehicles (license plate, VIN, make, model, year, type, status), search/filter | Yes | Sprint 1 |
+| FR3 | Monitoring dashboard: consolidated near real-time view (counts, alerts, upcoming maintenance, role-based content) | Yes | Sprint 1 |
+| FR4 | Maintenance management: plan, record, and track tasks (schedule, type, assignee, status); supports human decisions, no auto-scheduling | Yes | Sprint 1 |
+| FR5 | Maintenance history per vehicle: history, documents, filtering; preserved on soft-delete | Yes | Sprint 1 |
+| FR6 | Vehicle health indicator (green/yellow/red) in list, detail, and dashboard | Yes | Sprint 2 |
+| FR7 | Alerts and notifications: in-app notification center, email for high/critical alerts, preferences | Yes | Sprint 2 |
+| FR8 | Configurable alert thresholds: rules (e.g. maintenance due window, compliance, work orders) and telemetry thresholds | Yes | Sprint 2 |
+| FR9 | Failure prediction: recommendations with type, confidence, timeframe; user-facing predictions view | Yes | Sprint 2 |
+| FR10 | Criticality for predictions: levels, filtering/sorting, explainable criticality, controlled override with reason and audit | Yes | Sprint 2; Sprint 4 |
+| FR11 | Maintenance scheduling support: suggested maintenance; user accepts (with edits), modifies, or dismisses; no automatic scheduling | Yes | Sprint 2; Sprint 4 |
+| FR12 | Analysis and reports: standard reports, charts, PDF; filters on analytical views; report schedule metadata | Yes | Sprint 2; Sprint 4 |
+| FR13 | Failure trend analysis: trends over time (maintenance trends view, filters) | Yes | Sprint 2 |
+| FR14 | Cost and savings reports: cost report view with filters | Yes | Sprint 2 |
+| FR15 | Performance comparison between vehicles: comparison report view with filters | Yes | Sprint 2 |
+| FR16 | Data export for external analysis: CSV exports; unified Export Center, filters, export history | Yes | Sprint 2; Sprint 4 |
+| FR17 | Intelligent route optimizer (suggestions): route planner, alternatives, selection, history | Yes | Sprint 3 |
+| FR18 | Sensor data integration: ingest/visualize sensor data per vehicle (manual, CSV, charts) | Yes | Sprint 3 |
+| FR19 | GPS and driving data integration: GPS map, driving patterns, mileage analysis | Yes | Sprint 3 |
+| FR20 | Spare parts and inventory: stock, movements, low-stock, reorder suggestions | Yes | Sprint 3 |
+| FR21 | User profile management: profile, preferences, notification settings, password change | Yes | Sprint 1 |
+| FR22 | Vehicle type and category management: types with intervals; admin CRUD | Yes | Sprint 2 |
+| FR23 | Maintenance templates: reusable templates and apply on task creation | Yes | Sprint 2 |
+| FR24 | Work order management: work orders linked to tasks, list and workflow | Yes | Sprint 2 |
+| FR25 | Regulatory compliance tracking: requirements per vehicle, expiration, alerts | Yes | Sprint 2 |
+| FR26 | Supplier management: suppliers, parts linkage, comparison for procurement | Yes | Sprint 3 |
+| FR27 | Audit log: user actions and events; filters, search, old/new values, CSV export, login/logout | Yes | Sprint 2; Sprint 4 |
+| FR28 | Dashboard customization: per-user widget layout (customize/reset) | Yes | Sprint 3 |
+| REQ-ADD-01 | Production-like deployment baseline: Docker Compose, PostgreSQL via `DATABASE_URL`, Redis for Channels, `.env.example`, `/healthz/` and `/readyz/`, CI with `check --deploy` | Yes | Sprint 4 |
+
+*Note: “Sprint 2; Sprint 4” means first implemented in Sprint 2 and materially extended in Sprint 4 to match commercial / traceability expectations.*
+
+---
+
+## 2. Architecture diagrams (placeholders — insert images under each title)
+
+*Insert each diagram image (PNG/SVG export) below the corresponding title in the Wiki.*
+
+### 2.1 Deployment diagram
+
+### 2.2 Component diagram
+
+### 2.3 Data model (entity–relationship) diagram
+
+---
+
+## 3. Usability analysis
+
+*Usability analysis of the solution. Capture information from two or three users interacting with the system and complete the table below.*
+
+| Comment / observation | Possible improvement action | Improvement implemented (Yes / No) |
+|----------------------|------------------------------|-----------------------------------|
+| User A (Fleet Manager): many high/critical alerts on the SOC dashboard require long scrolling to triage. | Add filters (time range, vehicle, severity, text search) and compact grouping for the alert stream. | Yes |
+| User B (Mechanic): assigning a star rating when creating a supplier feels premature before any delivery experience. | Remove rating from supplier creation; capture star rating and comment on supplier detail after delivery / interaction. | Yes |
+| User C (Driver): GPS track on the vehicle map looked sparse or empty before demo data existed. | Seed demo GPS and driving-pattern data per vehicle; improve map styling and precision of displayed points. | Yes |
+| User A: failure predictions showed severity but not always *why* it was critical. | Add “Why” / criticality explanation text, optional sort by criticality, and controlled override with mandatory reason + audit. | Yes |
+| User B: accepting a suggested maintenance task created a generic task without adjusting dates or title. | Allow editing title, scheduled date, priority, and description before accept; optional dismiss reason; audit key actions. | Yes |
+| User C: audit log was hard to review for a specific change or user. | Add filters (user, search, date range), show old/new values, and export filtered results to CSV. | Yes |
+| User A: exporting data required navigating different CSV endpoints per module. | Provide a single Export Center with dataset picker, shared filters, and export job history. | Yes |
+
+---
+
+## 4. Video defense script (Sprint 4)
+
+Script for a **04:00–05:00** minute video, aligned with the course format (pitch, requirements, evidence, PO/user perception).
+
+### On-camera team
+
+- **Samuel** — **pitch** only (opening).  
+- **Jerónimo**, **Valentina**, **Juan Esteban** — remaining blocks (may rotate screen share / voice-over).
+
+### Target duration
+
+- **04:40** (within 04:00–05:00).
+
+---
+
+#### Block 1 — Pitch (Samuel only) — 00:00 to 01:00
+
+**Samuel (on camera; background: FleetPredict Pro landing or login):**
+
+> Hi — we are the **FleetPredict Pro** team.  
+> Our product helps fleets reduce unplanned downtime and make better decisions with unified data: vehicles, telemetry, maintenance, and inventory.  
+> In **Sprint 4** we closed the loop toward a product **ready for serious deployment**: explainable, governed criticality in predictions, actionable maintenance suggestions, commercial analysis and exports, and an **audit trail** that backs every sensitive decision.  
+> We also hardened the technical foundation: PostgreSQL, Redis, Docker, and health checks so operations are not tied to a single development laptop.
+
+---
+
+#### Block 2 — Requirements covered in Sprint 4 — 01:00 to 02:00
+
+**Jerónimo (screen share: `Sprint 4/README.md` or Wiki table):**
+
+> In this iteration we delivered five functional requirements: **FR10, FR11, FR12, FR16, and FR27**.  
+> **FR10** improves failure prediction with criticality explanation, sorting, and a **controlled** override with a reason.  
+> **FR11** turns suggestions into human actions: accept with adjustable fields or dismiss with justification.  
+> **FR12** strengthens analytical reports with **filters** and persists **schedule** metadata for reports.  
+> **FR16** centralizes export in an **Export Center** with history.  
+> **FR27** strengthens the audit log with previous and new values, filters, and CSV export.
+
+**Valentina (block closing):**
+
+> Visually everything stays on the FleetPredict Pro line: same navigation, clear tables, and forms that guide users through critical decisions.
+
+---
+
+#### Block 3 — Compliance evidence (live demo) — 02:00 to 03:00
+
+**Juan Esteban (guided demo in the running app, authenticated as a role with appropriate permissions):**
+
+> Direct evidence in the running application:  
+> 1. **FR10 — Predictions:** show sort by criticality, the “Why” column, and an override with a reason; confirm it is traceable.  
+> 2. **FR11 — Suggestions:** open suggestions, expand acceptance, and edit title/date/priority before creating the task; show dismiss with a reason.  
+> 3. **FR12 — Reports:** apply filters on trends or cost; create a report schedule entry.  
+> 4. **FR16 — Export Center:** generate a CSV (e.g. maintenance or audit) and show the history entry.  
+> 5. **FR27 — Audit:** filter by user or dates; expand old/new values; download CSV.
+
+**Jerónimo (10–20 s — technical evidence):**
+
+> In parallel we validated `check`, tests, and the CI pipeline with PostgreSQL, Redis, and `check --deploy`; in Docker we brought up web + database + Redis and tested `/healthz/` and `/readyz/`.
+
+---
+
+#### Block 4 — Product Owner / user perception — 03:00 to 04:00
+
+**Valentina (on-screen notes or short quotes):**
+
+> From our Product Owner and pilot users we highlight:  
+> - **Trust:** being able to **explain and govern** severity reduces the “black box” feeling.  
+> - **Operations:** **editable** suggestions avoid generic tasks that must be reworked later.  
+> - **Compliance:** audit with **diff** and export supports internal or academic reviews.  
+> - **Perceived scalability:** Docker and environment variables tell a clear story that “this can leave localhost.”
+
+**Samuel (block closing, 15–20 s):**
+
+> So Sprint 4 does not only add screens: it adds **data governance** and **production readiness**, which was the goal of the deliverable.
+
+---
+
+#### Closing — 04:00 to 04:40
+
+**Juan Esteban:**
+
+> In summary: FleetPredict Pro now has decision traceability, professional export, and a deployable base consistent with the rest of the MVP.
+
+**All four on camera (5–8 s):**
+
+> Thank you.
+
+</details>
