@@ -1440,9 +1440,386 @@ Script for a **4:00–5:00** minute delivery video, aligned with Sprint 3 requir
 
 ### 2.1 Deployment diagram
 
+<img width="2568" height="500" alt="despliegue_final" src="https://github.com/user-attachments/assets/69b3e8fa-9864-4e70-b9b9-2f03045d45bc" />
+
+**Link diagrama:** https://acortar.link/YuO5bB
+
 ### 2.2 Component diagram
 
+<img width="3690" height="500" alt="componentes_final" src="https://github.com/user-attachments/assets/16f7a645-5079-419a-a156-cba4ab8b09e2" />
+
+**Link diagrama:** https://acortar.link/6GZH44
+
 ### 2.3 Data model (entity–relationship) diagram
+
+```mermaid
+erDiagram
+    User ||--o| UserProfile : "1:1 profile"
+    User ||--o{ Vehicle : "created_by"
+    User ||--o{ Vehicle : "assigned_driver"
+    User ||--o{ MaintenanceTask : "assignee"
+    User ||--o{ MaintenanceTask : "created_by"
+    User ||--o{ AuditLog : "user"
+    User ||--o{ MaintenanceDocument : "uploaded_by"
+    User ||--o{ MaintenanceComment : "user"
+    User ||--o{ WorkOrder : "assignee"
+    User ||--o| DashboardLayout : "1:1 layout"
+    User ||--o{ Route : "created_by"
+    User ||--o{ SparePart : "created_by"
+    User ||--o{ StockMovement : "created_by"
+    User ||--o{ SupplierReview : "created_by"
+    User ||--o{ ReportSchedule : "created_by"
+    User ||--o{ ExportJob : "requested_by"
+
+    VehicleType ||--o{ Vehicle : "vehicle_type"
+    Vehicle ||--o{ VehicleTelemetry : "telemetry"
+    Vehicle ||--o{ VehicleAlert : "alerts"
+    Vehicle ||--o{ MaintenanceTask : "maintenance_tasks"
+    Vehicle ||--o{ ComplianceRequirement : "compliance"
+    Vehicle ||--o{ SensorReading : "sensor_readings"
+    Vehicle ||--o{ GPSReading : "gps_readings"
+    Vehicle ||--o{ DrivingPattern : "driving_patterns"
+    Vehicle ||--o{ Route : "routes"
+
+    MaintenanceTask ||--o{ MaintenanceDocument : "documents"
+    MaintenanceTask ||--o{ MaintenanceComment : "comments"
+    MaintenanceTask ||--o| WorkOrder : "1:1 work_order"
+    MaintenanceTask ||--o{ StockMovement : "stock_movements"
+    MaintenanceTask ||--o{ PartUsage : "part_usages"
+
+    Route ||--o{ RouteSuggestion : "suggestions"
+    SparePart ||--o{ StockMovement : "movements"
+    SparePart ||--o{ PartUsage : "usages"
+    SparePart ||--o{ SupplierPart : "supplier_links"
+    Supplier ||--o{ SupplierPart : "supplied_parts"
+    Supplier ||--o{ SupplierReview : "reviews"
+
+    User {
+        int id
+        string email
+        string password_hash
+        string first_name
+        string last_name
+        string role
+        bool is_active
+        datetime date_joined
+    }
+
+    UserProfile {
+        int id
+        int user_id
+        string phone
+        json preferences
+        json notification_settings
+    }
+
+    VehicleType {
+        int id
+        string name
+        text description
+        int maintenance_interval_days
+        int maintenance_interval_km
+    }
+
+    Vehicle {
+        int id
+        string license_plate
+        string vin
+        string make
+        string model
+        int year
+        int vehicle_type_id
+        string status
+        int current_mileage
+        int assigned_driver_id
+        int created_by_id
+        bool is_deleted
+    }
+
+    VehicleTelemetry {
+        int id
+        int vehicle_id
+        datetime timestamp
+        decimal engine_temp
+        decimal fuel_level
+        json payload
+    }
+
+    VehicleAlert {
+        int id
+        int vehicle_id
+        string alert_type
+        string severity
+        text message
+        decimal confidence
+        string timeframe_text
+        text criticality_reason
+        int severity_overridden_by_id
+        text severity_override_reason
+        datetime severity_overridden_at
+        datetime created_at
+        datetime read_at
+        string suggestion_status
+        date suggestion_scheduled_date
+        string suggestion_priority
+        text suggestion_dismiss_reason
+        datetime suggestion_handled_at
+    }
+
+    SensorReading {
+        int id
+        int vehicle_id
+        string sensor_type
+        decimal value
+        datetime timestamp
+        string source
+    }
+
+    GPSReading {
+        int id
+        int vehicle_id
+        decimal latitude
+        decimal longitude
+        decimal speed_kmh
+        decimal heading
+        datetime timestamp
+    }
+
+    DrivingPattern {
+        int id
+        int vehicle_id
+        datetime period_start
+        datetime period_end
+        decimal total_km
+        decimal driving_hours
+        decimal idle_hours
+        decimal avg_speed_kmh
+        decimal max_speed_kmh
+        int aggressive_events
+    }
+
+    MaintenanceTask {
+        int id
+        int vehicle_id
+        int assignee_id
+        int created_by_id
+        string title
+        string maintenance_type
+        date scheduled_date
+        string status
+        string priority
+        date completion_date
+        decimal estimated_cost
+        decimal actual_cost
+    }
+
+    MaintenanceTemplate {
+        int id
+        string name
+        string maintenance_type
+        int estimated_duration
+        json steps
+    }
+
+    MaintenanceDocument {
+        int id
+        int task_id
+        string file
+        string filename
+        int file_size
+        int uploaded_by_id
+    }
+
+    MaintenanceComment {
+        int id
+        int task_id
+        int user_id
+        text content
+        datetime created_at
+    }
+
+    WorkOrder {
+        int id
+        int task_id
+        int assignee_id
+        string status
+        date due_date
+    }
+
+    ComplianceRequirement {
+        int id
+        int vehicle_id
+        string requirement_type
+        string name
+        date expiration_date
+    }
+
+    Route {
+        int id
+        int vehicle_id
+        string origin
+        string destination
+        string optimization_priority
+        string status
+        int created_by_id
+        datetime created_at
+    }
+
+    RouteSuggestion {
+        int id
+        int route_id
+        int alternative_number
+        decimal distance_km
+        int estimated_time_min
+        decimal fuel_cost
+        text vehicle_condition_impact
+        bool recommended
+        bool selected
+    }
+
+    SparePart {
+        int id
+        string name
+        string part_number
+        string category
+        decimal unit_cost
+        int reorder_point
+        int current_stock
+        int created_by_id
+    }
+
+    StockMovement {
+        int id
+        int spare_part_id
+        string movement_type
+        int quantity
+        int maintenance_task_id
+        text notes
+        int created_by_id
+        datetime created_at
+    }
+
+    PartUsage {
+        int id
+        int maintenance_task_id
+        int spare_part_id
+        int quantity_used
+    }
+
+    Supplier {
+        int id
+        string name
+        string contact_name
+        string email
+        string phone
+        text address
+        text delivery_terms
+        decimal rating
+    }
+
+    SupplierReview {
+        int id
+        int supplier_id
+        int created_by_id
+        int rating
+        text comment
+        datetime created_at
+    }
+
+    SupplierPart {
+        int id
+        int supplier_id
+        int spare_part_id
+        decimal unit_price
+        int lead_time_days
+    }
+
+    DashboardLayout {
+        int id
+        int user_id
+        json layout
+        datetime created_at
+        datetime updated_at
+    }
+
+    AlertRule {
+        int id
+        string name
+        int value_int
+        bool enabled
+        datetime created_at
+        datetime updated_at
+    }
+
+    AlertThreshold {
+        int id
+        string attribute
+        string operator
+        float value_float
+        string severity
+        string description
+        bool enabled
+        datetime created_at
+        datetime updated_at
+    }
+
+    AuditLog {
+        int id
+        int user_id
+        string action
+        string model_name
+        string object_id
+        string message
+        json old_values
+        json new_values
+        json metadata
+        string ip_address
+        datetime created_at
+    }
+
+    ReportSchedule {
+        int id
+        string name
+        string report_type
+        json filters
+        string frequency
+        string recipients
+        bool enabled
+        int created_by_id
+        datetime created_at
+        datetime updated_at
+    }
+
+    ExportJob {
+        int id
+        int requested_by_id
+        string dataset
+        string export_format
+        json filters
+        string status
+        int row_count
+        string filename
+        datetime created_at
+        datetime expires_at
+    }
+
+    Playbook {
+        int id
+        string alert_type
+        string name
+        json steps
+    }
+
+    Runbook {
+        int id
+        string alert_type
+        string action_type
+        json params
+    }
+```
+<img width="12670" height="800" alt="mermaid-diagram-2026-04-30-200307" src="https://github.com/user-attachments/assets/8a9b3187-c3da-4218-a940-db2c1772d6b6" />
+
+**Link diagrama:** https://acortar.link/JJ1blT
 
 ---
 
