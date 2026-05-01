@@ -1468,8 +1468,8 @@ Script for a **04:00–05:00** minute video, aligned with the course format (pit
 
 ### On-camera team
 
-- **Samuel** — **pitch** only (opening).  
-- **Jerónimo**, **Valentina**, **Juan Esteban** — remaining blocks (may rotate screen share / voice-over).
+- **Jeronimo** — **pitch** only (opening).  
+- **Samuel**, **Valentina**, **Juan Esteban** — remaining blocks (may rotate screen share / voice-over).
 
 ### Target duration
 
@@ -1477,9 +1477,9 @@ Script for a **04:00–05:00** minute video, aligned with the course format (pit
 
 ---
 
-#### Block 1 — Pitch (Samuel only) — 00:00 to 01:00
+#### Block 1 — Pitch (Jeronimo only) — 00:00 to 01:00
 
-**Samuel (on camera; background: FleetPredict Pro landing or login):**
+**Jeronimo (on camera; background: FleetPredict Pro landing or login):**
 
 > Hi — we are the **FleetPredict Pro** team.  
 > Our product helps fleets reduce unplanned downtime and make better decisions with unified data: vehicles, telemetry, maintenance, and inventory.  
@@ -1490,7 +1490,7 @@ Script for a **04:00–05:00** minute video, aligned with the course format (pit
 
 #### Block 2 — Requirements covered in Sprint 4 — 01:00 to 02:00
 
-**Jerónimo (screen share: `Sprint 4/README.md` or Wiki table):**
+**Samuel (screen share: `Sprint 4/README.md` or Wiki table):**
 
 > In this iteration we delivered five functional requirements: **FR10, FR11, FR12, FR16, and FR27**.  
 > **FR10** improves failure prediction with criticality explanation, sorting, and a **controlled** override with a reason.  
