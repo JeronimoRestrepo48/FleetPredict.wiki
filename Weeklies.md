@@ -112,3 +112,21 @@
 | **Valentina** | Reviewed usability principles and coordinated UI/UX improvements (clearer navigation cues, error prevention/recovery visibility, help center content and guidance flows) | Need stronger evidence clips for “control/freedom”, “error prevention”, and “help/documentation” in final demo | Capture UI evidence (screenshots/video snippets) mapped to each usability principle |
 | **Juan Esteban** | Validated functional behavior after hardening (routes/inventory permissions, FR19 data views, stock update behavior, dashboard access) and supported regression checks | No blocking functional issues; some improvements depend on stable E2E environment | Assist with final verification matrix and known-limitations section |
 | **Samuel** | Updated weekly/reporting artifacts and synchronized deliverable documentation; supported closure messaging and retrospective inputs | None | Consolidate Week 12 + retrospective D3 and ensure consistency across docs/wiki |
+
+# Weekly 13 - April 23
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Implemented FR10 (criticality reason, sort, override + audit), FR11 (editable accept, dismiss reason, audits), FR27 extensions (`old_values`/`new_values`/`metadata`, filters, CSV export, login/logout signals); wired URLs and templates | Template colspan and `user=None` edge cases in audit list required small fixes | Support FR12/FR16 in reports app; Docker/health/CI verification |
+| **Valentina** | UI for predictions “Why” column, override panel, suggested-maintenance forms, audit log “Changes” column and export button; CSS helpers (`fp-code-diff`, panels) | Keeping dense tables readable on small screens | Final UI pass on reports filter forms and export center tables |
+| **Juan Esteban** | Model migrations review for `VehicleAlert` and `AuditLog`; regression checks on maintenance task creation from suggestions; export CSV smoke tests | Export vehicle filter edge case (`ValueError`) fixed in code review | Help validate `ReportSchedule` / `ExportJob` flows end-to-end |
+| **Samuel** | Drafted `Sprint 4/README.md` and commercial architecture doc; synced `dev/README.md` routes (override, audit export, schedules, export center); prepared Deliverable 4 wiki outline | None | Publish single-page wiki deliverable; align video script with PO |
+
+# Weekly 14 - April 30
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Ran `check`, `check --deploy`, tests, and Docker/health smoke; fixed any last regressions (staticfiles manifest in tests, export filters) | Playwright timing in shared CI — mitigated with documented local run | Support video screen capture (predictions, suggestions, export center, audit) |
+| **Valentina** | Captured UI evidence for wiki section 2 (image placeholders filled); perception quotes for video block 4 | None | Appear on camera for perception segment; proofread wiki English |
+| **Juan Esteban** | Repository checklist: migrations committed, no secrets, README env table complete | None | Evidence walkthrough in video; confirm seed users for demo |
+| **Samuel** | Completed `Weeklies/README.md` through **Week 14**; consolidated `Sprint 4/ST0251-2026-1-Deliverable4.md` (sections 1–4: intro, image titles only, full solution, video script) | None | Upload video URL to wiki; Sprint 4 retrospective bullets if required |
