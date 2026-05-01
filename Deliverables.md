@@ -1817,7 +1817,7 @@ erDiagram
         json params
     }
 ```
-<img width="12670" height="600" alt="mermaid-diagram-2026-04-30-200307" src="https://github.com/user-attachments/assets/8a9b3187-c3da-4218-a940-db2c1772d6b6" />
+<img width="12670" height="400" alt="mermaid-diagram-2026-04-30-200307" src="https://github.com/user-attachments/assets/8a9b3187-c3da-4218-a940-db2c1772d6b6" />
 
 **Link diagrama:** https://acortar.link/JJ1blT
 
