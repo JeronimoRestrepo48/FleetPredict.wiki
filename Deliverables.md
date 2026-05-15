@@ -1841,7 +1841,8 @@ erDiagram
 
 ## 4. Video defense script (Sprint 4)
 
-> **Video Link:** https://youtu.be/P_JJN6RG3XA
+**Video Link:** https://youtu.be/P_JJN6RG3XA
+
 Script for a **04:00–05:00** minute video, aligned with the course format (pitch, requirements, evidence, PO/user perception).
 
 ### On-camera team
