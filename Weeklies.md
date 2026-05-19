@@ -130,3 +130,21 @@
 | **Valentina** | Captured UI evidence for wiki section 2 (image placeholders filled); perception quotes for video block 4 | None | Appear on camera for perception segment; proofread wiki English |
 | **Juan Esteban** | Repository checklist: migrations committed, no secrets, README env table complete | None | Evidence walkthrough in video; confirm seed users for demo |
 | **Samuel** | Completed `Weeklies/README.md` through **Week 14**; consolidated `Sprint 4/ST0251-2026-1-Deliverable4.md` (sections 1–4: intro, image titles only, full solution, video script) | None | Upload video URL to wiki; Sprint 4 retrospective bullets if required |
+
+# Weekly 15 - May 7
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Added `Organization` model and `User.organization` FK; constraint for a single Fleet Manager per organization; `can_manage_platform()` vs org-team helpers; scoped `Vehicle`, `VehicleType`, `AlertThreshold`, `AuditLog`, inventory (`SparePart`, `Supplier`) with migrations and `users.0002_tenancy_backfill`; `vehicles_queryset_for_user` and visibility helpers; filtered views across apps | Legacy SQLite DBs with `InconsistentMigrationHistory` (admin before users) may need reset or manual fix in some clones | Wire any remaining edge views; support WebSocket and seed alignment in Week 16 |
+| **Valentina** | Reviewed registration and “Team” navigation for role clarity (FM vs superuser); feedback on invite email/set-password flow labels | None | Polish templates for org registration and team list once copy is frozen |
+| **Juan Esteban** | Regression pass on vehicle and maintenance URLs after org filter; helped verify fixtures in dashboard/vehicles/routes tests with `organization` set | None | Assist with consumer/seed test updates if needed |
+| **Samuel** | Drafted short doc note on migration order and backfill; synced `dev/README` or wiki outline for “organizations” if present | None | Publish Week 15–16 weeklies; link tenancy section from README |
+
+# Weekly 16 - May 14
+
+| Member | 1. Work completed last week | 2. Issues / blockers? | 3. Plan for this week |
+|--------|---------------------------|----------------------|----------------------|
+| **Jerónimo** | Implemented org team list and invite + set-password views and URLs; `TelemetryIngestConsumer`: `_get_vehicle(..., organization_id=...)`, ambiguous plate/VIN without tenant returns no match; `_user_can_subscribe_vehicle` uses `vehicles_queryset_for_user`; `seed_simulated_fleet` under org slug `simulated-fleet` (FM + drivers + types/vehicles); `--organization` on `seed_gps_readings`, `seed_driving_patterns`, `build_ml_dataset` | Ambiguous global plate lookup intentionally fails until `organization_id` or `vehicle_id` is sent | Tag release or branch for “multi-tenant MVP”; optional i18n pass for new strings |
+| **Valentina** | Verified `templates/users/org_team_*` and invite set-password styling against base layout; nav consistency for FM vs driver | None | Screenshot evidence for wiki/weeklies if required |
+| **Juan Esteban** | Extended `test_consumers` (org fixtures, ambiguous plate, scoped lookup); full `manage.py test` green (77 tests) | None | Known-limitations note for telemetry clients (always send `organization_id` with plate in multi-tenant DBs) |
+| **Samuel** | Completed `Weeklies/README.md` through **Week 16**; summarized QA (`check`, `migrate`, full test suite) | None | Archive weeklies in wiki index; handoff for deployment hardening |
